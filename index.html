@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAR-T Designer v8.0 — Versión Final</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06101c;--bg2:#0a1828;--bg3:#0f2038;--bg4:#152840;
+  --b1:#162c45;--b2:#1e3d65;--b3:#2a5585;
+  --t1:#cce0f8;--t2:#78a8d0;--t3:#385870;
+  --blue:#38a4ff;--blue2:#78c4ff;--bg-blue:rgba(56,164,255,.08);
+  --green:#2ed87a;--green2:#68f0a8;--bg-green:rgba(46,216,122,.08);
+  --purple:#c084fc;--purple2:#d8b4fe;--bg-purple:rgba(192,132,252,.08);
+  --amber:#fbbf24;--amber2:#fcd34d;--bg-amber:rgba(251,191,36,.08);
+  --red:#f87171;--red2:#fca5a5;--bg-red:rgba(248,113,113,.08);
+  --teal:#22d3ee;--gold:#ffd700;--pink:#f472b6;--orange:#fb923c;
+  --r:5px;--r2:9px;
+}
+body{font-family:'Courier New',monospace;background:var(--bg);color:var(--t1);font-size:12px;line-height:1.5}
+.shell{display:flex;min-height:100vh}
+.sb{width:188px;flex-shrink:0;background:rgba(10,24,40,.98);border-right:1px solid var(--b1);padding:10px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb::-webkit-scrollbar{width:2px}.sb::-webkit-scrollbar-thumb{background:var(--b2)}
+.sb-n{font-size:12px;font-weight:700;color:var(--t1)}.sb-v{font-size:8px;color:var(--blue2);letter-spacing:.5px}
+.ss{font-size:8px;font-weight:700;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin:9px 0 5px;display:flex;align-items:center;gap:5px}
+.ss::after{content:'';flex:1;height:1px;background:var(--b1)}
+.sc-blk{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:7px;margin-bottom:6px}
+.sc-row{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--b1)}
+.sc-row:last-child{border-bottom:none}
+.sc-l{font-size:8px;color:var(--t3)}.sc-v{font-size:13px;font-weight:700}
+.ctx-blk{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:7px;margin-bottom:6px;font-size:9px;color:var(--t3);line-height:1.5}
+.ctx-n{font-size:10px;font-weight:700;color:var(--blue2);margin-bottom:2px}
+.m-btns{display:flex;flex-direction:column;gap:3px}
+.mb{padding:4px 7px;font-size:9px;font-weight:700;border:1px solid var(--b2);border-radius:var(--r);cursor:pointer;background:var(--bg3);color:var(--t2);transition:all .15s;font-family:inherit;text-align:left}
+.mb:hover,.mb.active{border-color:var(--blue);color:var(--blue2);background:var(--bg-blue)}
+.mn{flex:1;padding:14px;overflow:hidden;min-width:0}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--b1);margin-bottom:12px;flex-wrap:wrap;gap:7px}
+.hi{width:36px;height:36px;border:1px solid var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--bg-blue);font-size:9px;font-weight:700;color:var(--blue2)}
+.app-n{font-size:14px;font-weight:700;color:var(--t1)}.app-v{font-size:9px;color:var(--gold);background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25);border-radius:3px;padding:1px 5px;margin-left:4px}
+.app-s{font-size:9px;color:var(--t3);margin-top:1px}
+.path-bar{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap;align-items:center}
+.pp{padding:3px 10px;font-size:9px;font-weight:700;border:1px solid var(--b2);border-radius:10px;cursor:pointer;background:var(--bg2);color:var(--t2);transition:all .15s;font-family:inherit}
+.pp:hover,.pp.active{background:var(--bg-blue);border-color:var(--blue);color:var(--blue2)}
+.ann{background:linear-gradient(90deg,var(--bg-blue),var(--bg-purple),var(--bg-blue));border:1px solid var(--b2);border-radius:var(--r);padding:6px 9px;margin-bottom:9px;font-size:10px;color:var(--t2);line-height:1.5}
+.tw{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r2);padding:3px;margin-bottom:11px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{padding:3px 7px;font-size:8.5px;font-weight:700;cursor:pointer;border:none;background:none;color:var(--t3);border-radius:3px;transition:all .15s;font-family:inherit;letter-spacing:.4px;white-space:nowrap}
+.tab:hover{color:var(--t2)}.tab.active{background:var(--bg4);color:var(--t1);border:1px solid var(--b2)}
+.panel{display:none}.panel.active{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r2);padding:11px;margin-bottom:8px;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--b2),transparent)}
+.ct{font-size:8.5px;font-weight:700;color:var(--t3);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
+.opts{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.opt{padding:3px 8px;font-size:10px;border:1px solid var(--b2);border-radius:4px;cursor:pointer;background:var(--bg3);color:var(--t2);transition:all .12s;font-family:inherit}
+.opt:hover:not(.sel){border-color:var(--blue);color:var(--t1)}.opt.sel{background:var(--bg-blue);border-color:var(--blue);color:var(--blue2);font-weight:700}
+.it{font-size:10px;color:var(--t3);line-height:1.5;padding:2px 0}
+.tt{position:relative;display:inline-flex;align-items:center;gap:3px;cursor:help}
+.tt-i{width:11px;height:11px;border-radius:50%;border:1px solid var(--b3);font-size:8px;color:var(--t3);display:inline-flex;align-items:center;justify-content:center}
+.tt-b{display:none;position:absolute;bottom:calc(100% + 6px);left:0;background:var(--bg4);border:1px solid var(--b2);border-radius:6px;padding:7px 9px;font-size:10px;color:var(--t2);width:215px;z-index:99;line-height:1.5}
+.tt:hover .tt-b{display:block}
+.sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
+.sc{background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r);padding:9px 7px;text-align:center;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc.e::before{background:linear-gradient(90deg,var(--blue),var(--teal))}.sc.p::before{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.sc.x::before{background:linear-gradient(90deg,var(--amber),var(--orange))}.sc.t::before{background:linear-gradient(90deg,var(--red),var(--pink))}
+.sc-v2{font-size:21px;font-weight:700}.sc-l2{font-size:9px;color:var(--t3)}
+.sc.e .sc-v2{color:var(--blue2)}.sc.p .sc-v2{color:var(--purple2)}.sc.x .sc-v2{color:var(--amber2)}.sc.t .sc-v2{color:var(--red2)}
+.br{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.bn{font-size:10px;color:var(--t2);width:115px;flex-shrink:0;text-align:right}
+.bt{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;border:1px solid var(--b1)}
+.bf{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bv{font-size:9px;color:var(--t3);width:30px;flex-shrink:0}
+.sr{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.sl{font-size:10px;color:var(--t2);width:135px;flex-shrink:0}
+input[type=range]{flex:1;accent-color:var(--blue);cursor:pointer}
+.sv{font-size:10px;color:var(--t1);width:48px;text-align:right;flex-shrink:0;font-weight:700}
+.btn{padding:4px 10px;font-size:10px;border:1px solid var(--b2);border-radius:var(--r);cursor:pointer;background:var(--bg3);color:var(--t2);transition:all .12s;font-family:inherit;font-weight:700}
+.btn:hover{border-color:var(--blue);color:var(--blue2);background:var(--bg-blue)}
+.btn-p{background:var(--bg-blue);border-color:var(--blue);color:var(--blue2)}.btn-g{background:var(--bg-green);border-color:var(--green);color:var(--green2)}
+.btn-pu{background:var(--bg-purple);border-color:var(--purple);color:var(--purple2)}.btn-a{background:var(--bg-amber);border-color:var(--amber);color:var(--amber2)}
+.fe{display:flex;justify-content:flex-end;gap:6px;margin-top:9px;flex-wrap:wrap}
+.al{border-radius:var(--r);padding:6px 9px;font-size:10px;margin-bottom:8px;line-height:1.5}
+.al-w{background:var(--bg-amber);border:1px solid rgba(251,191,36,.3);color:var(--amber2)}
+.al-d{background:var(--bg-red);border:1px solid rgba(248,113,113,.35);color:var(--red2)}
+.al-g{background:var(--bg-green);border:1px solid rgba(46,216,122,.3);color:var(--green2)}
+.al-p{background:var(--bg-purple);border:1px solid rgba(192,132,252,.35);color:var(--purple2)}
+.interp{font-size:10px;color:var(--t2);line-height:1.7;background:var(--bg3);border-left:2px solid var(--blue);padding:8px 10px;border-radius:0 var(--r) var(--r) 0}
+.interp-g{border-left-color:var(--green)}.interp-p{border-left-color:var(--purple)}.interp-a{border-left-color:var(--amber)}.interp-r{border-left-color:var(--red)}
+canvas{display:block;width:100%;border-radius:var(--r);background:var(--bg3);border:1px solid var(--b1)}
+.ko-item{display:flex;align-items:center;gap:7px;padding:5px 8px;background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);margin-bottom:4px;transition:all .2s}
+.ko-item.on{border-color:var(--green);background:var(--bg-green)}
+.tog{width:26px;height:15px;background:var(--b1);border-radius:8px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}.tog.on{background:var(--green)}
+.tog-th{width:11px;height:11px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .2s}.tog.on .tog-th{transform:translateX(11px)}
+.apr{background:var(--bg-green);border:1px solid var(--green);color:var(--green2);font-size:8px;padding:1px 5px;border-radius:3px;display:inline-block}
+.inv{background:var(--bg-amber);border:1px solid var(--amber);color:var(--amber2);font-size:8px;padding:1px 5px;border-radius:3px;display:inline-block}
+.ag-card{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:9px;cursor:pointer;transition:all .2s;margin-bottom:6px}
+.ag-card:hover{border-color:var(--blue)}
+.ai-chat{background:var(--bg3);border:1px solid var(--b2);border-radius:var(--r2);overflow:hidden;margin-bottom:9px}
+.ai-hdr{background:var(--bg4);padding:6px 10px;font-size:9px;font-weight:700;color:var(--purple2);letter-spacing:.5px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--b2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}.ai-hdr::before{content:"◉";color:var(--green2);font-size:8px;animation:pulse 2s infinite}
+.ai-msgs{min-height:80px;max-height:280px;overflow-y:auto;padding:10px}
+.ai-msgs::-webkit-scrollbar{width:2px}.ai-msgs::-webkit-scrollbar-thumb{background:var(--b2)}
+.ai-msg{margin-bottom:7px;font-size:10px;line-height:1.6}
+.ai-msg.user{color:var(--blue2)}.ai-msg.user::before{content:"> ";color:var(--t3)}
+.ai-msg.ass::before{content:"◈ Claude: ";color:var(--purple2);font-weight:700}.ai-msg.ass{color:var(--t2)}
+.ai-ir{display:flex;gap:6px;padding:7px;border-top:1px solid var(--b1)}
+.ai-in{flex:1;background:var(--bg2);border:1px solid var(--b2);border-radius:4px;padding:5px 8px;font-size:10px;color:var(--t1);font-family:inherit;outline:none}
+.ai-in:focus{border-color:var(--purple)}
+.quiz-opt{padding:6px 11px;border:1px solid var(--b2);border-radius:var(--r);cursor:pointer;font-size:10px;color:var(--t2);margin-bottom:5px;transition:all .15s;background:var(--bg3)}
+.quiz-opt:hover:not(.qc):not(.qw){border-color:var(--blue);color:var(--t1)}.quiz-opt.qc{background:var(--bg-green);border-color:var(--green);color:var(--green2)}.quiz-opt.qw{background:var(--bg-red);border-color:var(--red);color:var(--red2)}
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gi{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);padding:6px;cursor:pointer;transition:all .15s}
+.gi:hover{border-color:var(--blue);background:var(--bg-blue)}.gi-t{font-size:10px;font-weight:700;color:var(--blue2);margin-bottom:1px}.gi-d{font-size:9px;color:var(--t3);line-height:1.4}
+.gi-e{font-size:10px;color:var(--t2);line-height:1.6;margin-top:4px;display:none;border-top:1px solid var(--b1);padding-top:4px}
+.ctab{width:100%;border-collapse:collapse;font-size:10px}.ctab th{text-align:left;padding:5px 7px;font-size:9px;font-weight:700;color:var(--t3);border-bottom:1px solid var(--b1)}
+.ctab td{padding:5px 7px;border-bottom:1px solid var(--b1);color:var(--t1)}.ctab tr:hover td{background:var(--bg3)}
+.exp-pre{background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r);padding:11px;font-size:9px;color:var(--t2);line-height:1.8;white-space:pre-wrap;max-height:400px;overflow-y:auto}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="sb">
+  <div style="margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--b1)">
+    <div class="sb-n">CAR-T DESIGNER</div><div class="sb-v">v8.0 · VERSIÓN FINAL</div>
+  </div>
+  <div class="ss">SCORES LIVE</div>
+  <div class="sc-blk">
+    <div class="sc-row"><span class="sc-l">EFICACIA</span><span class="sc-v" id="sb-e" style="color:var(--blue2)">—</span></div>
+    <div class="sc-row"><span class="sc-l">PERSISTENCIA</span><span class="sc-v" id="sb-p" style="color:var(--purple2)">—</span></div>
+    <div class="sc-row"><span class="sc-l">EXHAUSTION</span><span class="sc-v" id="sb-x" style="color:var(--amber2)">—</span></div>
+    <div class="sc-row"><span class="sc-l">TOXICIDAD</span><span class="sc-v" id="sb-t" style="color:var(--red2)">—</span></div>
+    <div class="sc-row"><span class="sc-l">GENERACIÓN</span><span class="sc-v" id="sb-gen" style="color:var(--t2);font-size:11px">GEN 2</span></div>
+  </div>
+  <div class="ss">DISEÑO ACTIVO</div>
+  <div class="ctx-blk"><div class="ctx-n" id="sb-strat">anti-CD19</div><div id="sb-det" style="font-size:9px;color:var(--t3);line-height:1.5"></div></div>
+  <div class="ss">MÓDULOS</div>
+  <div class="m-btns">
+    <button class="mb active" onclick="setMod(this)">Hematología B</button>
+    <button class="mb" onclick="setMod(this)">Mieloma Múltiple</button>
+    <button class="mb" onclick="setMod(this)">Leucemia Mieloide</button>
+    <button class="mb" onclick="setMod(this)">Tumores Sólidos</button>
+    <button class="mb" onclick="setMod(this)">Autoinmunidad</button>
+  </div>
+  <div class="ss">SESIÓN</div>
+  <div style="display:flex;flex-direction:column;gap:3px">
+    <button class="btn btn-p" style="font-size:9px;width:100%" onclick="saveDesign()">GUARDAR</button>
+    <button class="btn" style="font-size:9px;width:100%" onclick="exportJSON()">EXPORT JSON</button>
+    <button class="btn btn-a" style="font-size:9px;width:100%" onclick="undoLast()">↩ UNDO</button>
+  </div>
+</div>
+<div class="mn">
+<div class="hdr">
+  <div style="display:flex;align-items:center;gap:9px">
+    <div class="hi">CAR</div>
+    <div><div><span class="app-n">CAR-T DESIGNER</span><span class="app-v">v8.0 FINAL</span></div>
+    <div class="app-s">B-ALL · MM/VHH · LMA · Sólidos · Autoinmunidad · Claude AI · PK/PD · Glosario 40+ términos</div></div>
+  </div>
+  <div style="display:flex;gap:5px;flex-wrap:wrap">
+    <button class="btn btn-pu" onclick="sw('ai')">◈ CLAUDE AI</button>
+    <button class="btn btn-g" onclick="sw('export')">↓ EXPORTAR</button>
+  </div>
+</div>
+<div class="path-bar">
+  <span style="font-size:9px;color:var(--t3)">PATOLOGÍA:</span>
+  <button class="pp active" onclick="setPath('ball',this)">B-ALL Ped.</button>
+  <button class="pp" onclick="setPath('llab',this)">LLA-B Adult.</button>
+  <button class="pp" onclick="setPath('dlbcl',this)">DLBCL</button>
+  <button class="pp" onclick="setPath('mm',this)">Mieloma</button>
+  <button class="pp" onclick="setPath('aml',this)">LMA</button>
+  <button class="pp" onclick="setPath('solid',this)">Sólidos</button>
+  <button class="pp" onclick="setPath('auto',this)">Autoinmunidad</button>
+</div>
+<div id="path-ann" class="ann">B-ALL Pediátrico: CD19 95-100%, CD22 90-95%. RC CAR-T-CD19: 81% (ELIANA). Mejor contexto clínico para CAR-T.</div>
+<div class="tw"><div class="tabs">
+  <button class="tab active" onclick="sw('design')">DISEÑO</button>
+  <button class="tab" onclick="sw('struct')">ESTRUCTURA</button>
+  <button class="tab" onclick="sw('scores')">EFICACIA</button>
+  <button class="tab" onclick="sw('pkpd')">PK/PD ODEs</button>
+  <button class="tab" onclick="sw('exh')">EXHAUSTION</button>
+  <button class="tab" onclick="sw('tme')">TME</button>
+  <button class="tab" onclick="sw('armored')">ARMORED</button>
+  <button class="tab" onclick="sw('escape')">ESCAPE</button>
+  <button class="tab" onclick="sw('mm')">MM/VHH</button>
+  <button class="tab" onclick="sw('aml')">LMA</button>
+  <button class="tab" onclick="sw('solid')">SÓLIDOS</button>
+  <button class="tab" onclick="sw('auto')">AUTOINMUNIDAD</button>
+  <button class="tab" onclick="sw('dose')">DOSIS</button>
+  <button class="tab" onclick="sw('mfg')">MANUFACTURA</button>
+  <button class="tab" onclick="sw('crs')">CRS/ICANS</button>
+  <button class="tab" onclick="sw('cost')">COSTO-EFECT.</button>
+  <button class="tab" onclick="sw('nct')">ENSAYOS NCT</button>
+  <button class="tab" onclick="sw('quiz')">QUIZ</button>
+  <button class="tab" onclick="sw('cmap')">MAPA CONC.</button>
+  <button class="tab" onclick="sw('glos')">GLOSARIO</button>
+  <button class="tab" onclick="sw('ai')">◈ CLAUDE AI</button>
+  <button class="tab" onclick="sw('compare')">COMPARAR</button>
+  <button class="tab" onclick="sw('export')">EXPORTAR</button>
+</div></div>
+
+<!-- DISEÑO -->
+<div id="p-design" class="panel active">
+<div class="g2">
+<div>
+  <div class="card"><div class="ct">CÉLULA EFECTORA</div>
+    <div class="opts">
+      <div class="opt sel" id="cel-t" onclick="setCell('t',this)">Célula T (autóloga)</div>
+      <div class="opt" id="cel-nk" onclick="setCell('nk',this)">NK (alogénica)</div>
+      <div class="opt" id="cel-ipsc" onclick="setCell('ipsc',this)">iPSC-NK (off-shelf)</div>
+    </div><div id="cel-info" class="it">Linfocito T citotóxico autólogo. Señalización TCR/CAR via CD3ζ. Gold standard clínico.</div>
+  </div>
+  <div class="card"><div class="ct">ESTRATEGIA ANTIGÉNICA</div>
+    <div class="opts" id="strat-opts">
+      <div class="opt sel" onclick="setStrat('cd19',this)">anti-CD19</div>
+      <div class="opt" onclick="setStrat('cd22',this)">anti-CD22</div>
+      <div class="opt" onclick="setStrat('biv',this)">Bivalente CD19/CD22</div>
+      <div class="opt" onclick="setStrat('bcma',this)">BCMA (MM)</div>
+      <div class="opt" onclick="setStrat('gprc5d',this)">GPRC5D (MM)</div>
+      <div class="opt" onclick="setStrat('cll1',this)">CLL-1 (LMA)</div>
+      <div class="opt" onclick="setStrat('her2',this)">HER2 (sólido)</div>
+      <div class="opt" onclick="setStrat('gd2',this)">GD2 (sólido)</div>
+    </div><div id="strat-info" class="it"></div>
+  </div>
+  <div class="card"><div class="ct">DOMINIO DE UNIÓN <span class="tt"><span class="tt-i">?</span><span class="tt-b">VHH bivalente: 2 nanobodies llama tándem (cilta-cel). Kd ~0.1nM, 2 epítopos BCMA. DOR 4×. scFv: estándar clínico.</span></span></div>
+    <div class="opts">
+      <div class="opt sel" id="bt-scfv" onclick="setBT('scfv',this)">scFv (VH–VL)</div>
+      <div class="opt" id="bt-vhh2" onclick="setBT('vhh2',this)">VHH bivalente ×2</div>
+      <div class="opt" id="bt-vhh1" onclick="setBT('vhh1',this)">VHH monoválente</div>
+      <div class="opt" id="bt-fab" onclick="setBT('fab',this)">Fab</div>
+      <div class="opt" id="bt-darpin" onclick="setBT('darpin',this)">DARPin</div>
+    </div><div id="bt-info" class="it"></div>
+  </div>
+  <div class="card"><div class="ct">BISAGRA & TM</div>
+    <div style="font-size:9px;color:var(--t3);margin-bottom:3px">Hinge</div>
+    <div class="opts">
+      <div class="opt sel" id="h-cd8" onclick="selOpt('hinge','cd8',this)">CD8α (45aa)</div>
+      <div class="opt" id="h-igg1" onclick="selOpt('hinge','igg1',this)">IgG1-CH2CH3</div>
+      <div class="opt" id="h-cd28" onclick="selOpt('hinge','cd28',this)">CD28 (12aa)</div>
+      <div class="opt" id="h-none" onclick="selOpt('hinge','none',this)">Sin bisagra</div>
+    </div>
+    <div style="font-size:9px;color:var(--t3);margin:5px 0 3px">Transmembrana</div>
+    <div class="opts">
+      <div class="opt sel" id="tm-cd8" onclick="selOpt('tm','cd8',this)">CD8α-TM</div>
+      <div class="opt" id="tm-cd28" onclick="selOpt('tm','cd28',this)">CD28-TM</div>
+      <div class="opt" id="tm-cd3z" onclick="selOpt('tm','cd3z',this)">CD3ζ-TM</div>
+    </div>
+  </div>
+</div>
+<div>
+  <div class="card"><div class="ct">COESTIMULATORIO <span class="tt"><span class="tt-i">?</span><span class="tt-b">4-1BB → TRAF1/2 → NF-κB → OXPHOS → Tcm/Tscm (persistencia). CD28 → PI3K → AKT → mTOR → glucólisis → Teff (expansión rápida, mayor exhaustion). Gen3 dual: máxima señal, mayor CRS.</span></span></div>
+    <div class="opts">
+      <div class="opt sel" id="co-41bb" onclick="selOpt('costim','41bb',this)">4-1BB</div>
+      <div class="opt" id="co-cd28" onclick="selOpt('costim','cd28',this)">CD28</div>
+      <div class="opt" id="co-ox40" onclick="selOpt('costim','ox40',this)">OX40</div>
+      <div class="opt" id="co-icos" onclick="selOpt('costim','icos',this)">ICOS</div>
+      <div class="opt" id="co-dual" onclick="selOpt('costim','dual',this)">Gen3 dual</div>
+      <div class="opt" id="co-cd27" onclick="selOpt('costim','cd27',this)">CD27</div>
+    </div><div id="costim-info" class="it"></div>
+  </div>
+  <div class="card"><div class="ct">SEÑALIZACIÓN & SEGURIDAD</div>
+    <div class="opts" style="margin-bottom:6px">
+      <div class="opt sel" id="sig-cd3z" onclick="selOpt('signal','cd3z',this)">CD3ζ · 3 ITAMs</div>
+      <div class="opt" id="sig-dap12" onclick="selOpt('signal','dap12',this)">DAP12 · 2 ITAMs</div>
+    </div>
+    <div class="opts">
+      <div class="opt" id="s-none" onclick="selSafe('none',this)">Sin seguridad</div>
+      <div class="opt sel" id="s-ikd" onclick="selSafe('ikd',this)">iCasp9</div>
+      <div class="opt" id="s-cd20t" onclick="selSafe('cd20t',this)">CD20t</div>
+      <div class="opt" id="s-egfrt" onclick="selSafe('egfrt',this)">EGFRt</div>
+    </div>
+  </div>
+  <div class="card"><div class="ct">KNOCKOUTS CRISPR</div><div id="ko-panel"></div></div>
+  <div class="card"><div class="ct">ARMORED PAYLOAD</div><div id="armor-mini"><div style="font-size:9px;color:var(--t3)">Sin payload activo (Gen2 estándar)</div></div></div>
+  <div class="card"><div class="ct">VECTOR</div>
+    <div class="opts">
+      <div class="opt sel" id="v-lv" onclick="selVec('lv',this)">Lentiviral</div>
+      <div class="opt" id="v-rv" onclick="selVec('rv',this)">γ-Retroviral</div>
+      <div class="opt" id="v-aav" onclick="selVec('aav',this)">AAV</div>
+      <div class="opt" id="v-pb" onclick="selVec('pb',this)">PiggyBac</div>
+      <div class="opt" id="v-mrna" onclick="selVec('mrna',this)">ARNm</div>
+    </div><div id="vec-info" class="it">Lentiviral: integración semialeatoria, ~8kb, estándar para Kymriah, Yescarta, Breyanzi.</div>
+  </div>
+</div>
+</div>
+<div class="card"><div class="ct">GENERACIÓN & ARQUITECTURA</div>
+  <div id="gen-d" style="font-size:11px;font-weight:700;color:var(--t1);margin-bottom:3px">GEN 2 · scFv(anti-CD19) — CD8α-H — CD8α-TM — 4-1BB — CD3ζ</div>
+  <div id="gen-det" class="it">Generación 2: estándar clínico. Base de los 5 CARs aprobados FDA/EMA.</div>
+</div>
+<div class="fe">
+  <button class="btn" onclick="resetDesign()">RESET</button>
+  <button class="btn btn-p" onclick="saveDesign()">GUARDAR →</button>
+</div>
+</div>
+
+<!-- ESTRUCTURA -->
+<div id="p-struct" class="panel">
+  <svg id="car-svg" width="100%" viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="viz-leg" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:7px"></div>
+</div>
+
+<!-- EFICACIA -->
+<div id="p-scores" class="panel">
+  <div id="score-warn" class="al al-w" style="display:none"></div>
+  <div class="sc-grid">
+    <div class="sc e"><div class="sc-v2" id="sc-e">—</div><div class="sc-l2">EFICACIA</div></div>
+    <div class="sc p"><div class="sc-v2" id="sc-p">—</div><div class="sc-l2">PERSISTENCIA</div></div>
+    <div class="sc x"><div class="sc-v2" id="sc-x">—</div><div class="sc-l2">EXHAUSTION</div></div>
+    <div class="sc t"><div class="sc-v2" id="sc-t">—</div><div class="sc-l2">TOXICIDAD</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">PERFIL FUNCIONAL</div><div id="bar-func"></div></div>
+    <div class="card"><div class="ct">CITOQUINAS</div><div id="bar-cyto"></div></div>
+  </div>
+  <div class="card"><div class="ct">INTERPRETACIÓN</div><div id="interp" class="interp"></div><div style="margin-top:6px" id="refs"></div></div>
+</div>
+
+<!-- PK/PD -->
+<div id="p-pkpd" class="panel">
+  <div class="card"><div class="ct">MODELO PK/PD — ODEs (LOTKA-VOLTERRA) <span class="tt"><span class="tt-i">?</span><span class="tt-b">dT/dt = rT·T·(1-T/K) - kCT·C·T | dC/dt = pC·C·T/(T+0.5) - dC·C - exh·C²</span></span></div>
+    <div class="g2">
+      <div>
+        <div class="sr"><span class="sl">r_T (crec. tumoral)</span><input type="range" id="pk-rt" min="1" max="50" value="15" oninput="updPKPD()"><span class="sv" id="v-rt">0.15</span></div>
+        <div class="sr"><span class="sl">K (capacidad tumoral)</span><input type="range" id="pk-K" min="100" max="2000" value="500" oninput="updPKPD()"><span class="sv" id="v-K">500</span></div>
+        <div class="sr"><span class="sl">k_CT (killing rate)</span><input type="range" id="pk-kct" min="1" max="50" value="20" oninput="updPKPD()"><span class="sv" id="v-kct">0.20</span></div>
+      </div>
+      <div>
+        <div class="sr"><span class="sl">p_C (expansión CAR-T)</span><input type="range" id="pk-pc" min="5" max="80" value="30" oninput="updPKPD()"><span class="sv" id="v-pc">0.30</span></div>
+        <div class="sr"><span class="sl">d_C (muerte CAR-T)</span><input type="range" id="pk-dc" min="1" max="30" value="10" oninput="updPKPD()"><span class="sv" id="v-dc">0.10</span></div>
+        <div class="sr"><span class="sl">exh (exhaustion rate)</span><input type="range" id="pk-exh" min="0" max="20" value="5" oninput="updPKPD()"><span class="sv" id="v-exh">0.005</span></div>
+      </div>
+    </div>
+    <canvas id="pkpd-cv" height="220"></canvas>
+    <div id="pkpd-leg" style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap"></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">ESTADO DÍA 120</div><div id="pkpd-ss" style="font-size:10px;color:var(--t2);line-height:1.8"></div></div>
+    <div class="card"><div class="ct">INTERPRETACIÓN</div><div id="pkpd-interp" class="interp"></div></div>
+  </div>
+</div>
+
+<!-- EXHAUSTION -->
+<div id="p-exh" class="panel">
+  <div class="card"><div class="ct">TRAYECTORIA DE DIFERENCIACIÓN T — EXHAUSTION</div>
+    <div id="exh-path" style="display:flex;align-items:center;gap:5px;margin-bottom:9px;flex-wrap:wrap"></div>
+    <canvas id="exh-cv" height="190"></canvas>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">MARCADORES</div><div id="exh-markers"></div></div>
+    <div class="card"><div class="ct">IMPACTO DEL DISEÑO</div><div id="exh-impact" class="interp"></div></div>
+  </div>
+  <div class="card"><div class="ct">ESTRATEGIAS ANTI-EXHAUSTION</div><div id="exh-strat" style="font-size:10px;color:var(--t2);line-height:1.9"></div></div>
+</div>
+
+<!-- TME -->
+<div id="p-tme" class="panel">
+  <div class="card"><div class="ct">MICROAMBIENTE TUMORAL (TME) INTERACTIVO</div>
+    <div class="g2">
+      <div>
+        <div class="sr"><span class="sl">Tregs (CD4+FoxP3+)</span><input type="range" id="tme-treg" min="0" max="100" value="40" oninput="updTME()"><span class="sv" id="v-treg">40%</span></div>
+        <div class="sr"><span class="sl">MDSCs (CD11b+Gr1+)</span><input type="range" id="tme-mdsc" min="0" max="100" value="35" oninput="updTME()"><span class="sv" id="v-mdsc">35%</span></div>
+        <div class="sr"><span class="sl">TAMs M2 (CD163+)</span><input type="range" id="tme-tam" min="0" max="100" value="45" oninput="updTME()"><span class="sv" id="v-tam">45%</span></div>
+        <div class="sr"><span class="sl">PD-L1 tumor (%)</span><input type="range" id="tme-pdl1" min="0" max="100" value="60" oninput="updTME()"><span class="sv" id="v-pdl1">60%</span></div>
+        <div class="sr"><span class="sl">TGF-β (relativo)</span><input type="range" id="tme-tgfb" min="0" max="100" value="50" oninput="updTME()"><span class="sv" id="v-tgfb">50</span></div>
+      </div>
+      <div>
+        <div class="ct" style="margin-bottom:5px">CÉLULAS TME</div>
+        <div class="g3" id="tme-cells" style="margin-bottom:8px"></div>
+        <div class="ct" style="margin-bottom:5px">IMPACTO NETO</div>
+        <div id="tme-impact"></div>
+      </div>
+    </div>
+    <canvas id="tme-cv" height="190"></canvas>
+    <div id="tme-interp" class="interp" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ARMORED -->
+<div id="p-armored" class="panel">
+  <div class="card"><div class="ct">DISEÑO ARMORED CAR (GEN 4 / TRUCK)</div><div id="payload-opts"></div></div>
+  <div class="g2">
+    <div class="card"><div class="ct">EFECTO EN SCORES</div><div id="armor-effects"></div></div>
+    <div class="card"><div class="ct">MECANISMO</div><div id="armor-mech" class="interp"></div></div>
+  </div>
+  <div class="card"><div class="ct">ARQUITECTURA GEN4</div><div id="armor-arch" style="font-size:10px;color:var(--t2);line-height:1.8"></div></div>
+</div>
+
+<!-- ESCAPE -->
+<div id="p-escape" class="panel">
+  <div class="card"><div class="ct">SIMULADOR DE ANTIGEN-ESCAPE</div>
+    <div class="sr"><span class="sl">Presión tumoral inicial</span><input type="range" id="sl-bur" min="10" max="100" value="70" oninput="updEscape()"><span class="sv" id="v-bur">70%</span></div>
+    <div class="sr"><span class="sl">Densidad CD19 (%)</span><input type="range" id="sl-d19" min="10" max="100" value="80" oninput="updEscape()"><span class="sv" id="v-d19">80%</span></div>
+    <div class="sr"><span class="sl">Densidad CD22 (%)</span><input type="range" id="sl-d22" min="10" max="100" value="70" oninput="updEscape()"><span class="sv" id="v-d22">70%</span></div>
+    <div class="sr"><span class="sl">Presión TME</span><input type="range" id="sl-tme2" min="0" max="100" value="40" oninput="updEscape()"><span class="sv" id="v-tme2">40%</span></div>
+  </div>
+  <div class="g3">
+    <div class="card" style="text-align:center"><div style="font-size:20px;font-weight:700;color:var(--blue2)" id="esc-cd19">—</div><div style="font-size:9px;color:var(--t3)">P(escape CD19)</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:20px;font-weight:700;color:var(--green2)" id="esc-cd22">—</div><div style="font-size:9px;color:var(--t3)">P(escape CD22)</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:20px;font-weight:700;color:var(--purple2)" id="esc-dual">—</div><div style="font-size:9px;color:var(--t3)">P(escape dual)</div></div>
+  </div>
+  <canvas id="esc-cv" height="190"></canvas>
+  <div id="esc-interp" class="interp" style="margin-top:8px"></div>
+</div>
+
+<!-- MM/VHH -->
+<div id="p-mm" class="panel">
+  <div class="al al-p">
+    <b>VHH bivalente (cilta-cel) vs scFv (ide-cel):</b> Kd 0.1nM vs 10nM (100× mayor afinidad) + bivalencia intra-BCMA → DOR 34.9m vs 8.8m · ORR 98% vs 73%. El VHH resiste al sBCMA &gt;400 ng/mL que neutraliza al scFv. Paradoja CAPA: misma alta afinidad causa neurotoxicidad tardía en 5%.
+  </div>
+  <div class="g2" style="margin-bottom:8px">
+    <div class="card" style="border-color:rgba(56,164,255,.3)">
+      <div class="ct" style="color:var(--blue2)">IDE-CEL — scFv murino</div><div id="idecell-m"></div>
+    </div>
+    <div class="card" style="border-color:rgba(192,132,252,.4)">
+      <div class="ct" style="color:var(--purple2)">CILTA-CEL — 2× VHH llama <span class="apr">SUPERIOR</span></div><div id="ciltacel-m"></div>
+    </div>
+  </div>
+  <div class="card"><div class="ct">SIMULADOR BCMA SHEDDING</div>
+    <div class="sr"><span class="sl">sBCMA plasmático (ng/mL)</span><input type="range" id="mm-sb" min="0" max="2000" value="400" oninput="updMMShed()"><span class="sv" id="v-sb">400</span></div>
+    <canvas id="mm-shed-cv" height="190"></canvas>
+    <div id="mm-shed-i" class="interp" style="margin-top:7px"></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">ANTÍGENOS MM</div><div id="mm-ag-g"></div></div>
+    <div class="card"><div class="ct">PREDICTOR MM</div>
+      <div class="sr"><span class="sl">Densidad antigénica</span><input type="range" id="mmp-d" min="10" max="100" value="75" oninput="updMMPred()"><span class="sv" id="vp-d">75%</span></div>
+      <div class="sr"><span class="sl">sBCMA (ng/mL)</span><input type="range" id="mmp-sb" min="0" max="2000" value="300" oninput="updMMPred()"><span class="sv" id="vp-sb">300</span></div>
+      <div class="sr"><span class="sl">ISS estadio</span><input type="range" id="mmp-iss" min="1" max="3" value="2" step="1" oninput="updMMPred()"><span class="sv" id="vp-iss">II</span></div>
+      <div class="sr"><span class="sl">Del(17p)/t(4;14)</span><input type="range" id="mmp-c" min="0" max="1" value="0" step="1" oninput="updMMPred()"><span class="sv" id="vp-c">No</span></div>
+      <div class="sr"><span class="sl">CAR</span><input type="range" id="mmp-car" min="0" max="1" value="1" step="1" oninput="updMMPred()"><span class="sv" id="vp-car">Cilta</span></div>
+      <div id="mmp-res" style="margin-top:7px"></div>
+      <div id="mmp-i" class="interp" style="margin-top:7px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LMA -->
+<div id="p-aml" class="panel">
+  <div class="al al-d"><b>⚠ NINGÚN CAR-T APROBADO PARA LMA.</b> Antigen sharing con HSC CD34+ → aplasia medular inevitable. Módulo de escenarios hipotéticos de investigación.</div>
+  <div class="card"><div class="ct">ANTÍGENOS LMA — BLASTOS vs HSC CD34+</div><div id="aml-ag-c"></div></div>
+  <div class="card"><div class="ct">7 ESCENARIOS RANKEADOS</div><div id="aml-sc"></div></div>
+  <div class="card"><div class="ct">PREDICTOR AML</div>
+    <div class="g2">
+      <div>
+        <div class="sr"><span class="sl">Expr. blastos (%)</span><input type="range" id="aml-b" min="20" max="100" value="75" oninput="updAMLPred()"><span class="sv" id="v-ab">75%</span></div>
+        <div class="sr"><span class="sl">Expr. HSC CD34+ (%)</span><input type="range" id="aml-h" min="5" max="100" value="60" oninput="updAMLPred()"><span class="sv" id="v-ah">60%</span></div>
+        <div class="sr"><span class="sl">Estrategia</span><input type="range" id="aml-s" min="0" max="3" value="0" step="1" oninput="updAMLPred()"><span class="sv" id="v-as">NINGUNA</span></div>
+        <div class="sr"><span class="sl">TCMH de rescate</span><input type="range" id="aml-t" min="0" max="1" value="0" step="1" oninput="updAMLPred()"><span class="sv" id="v-at">NO</span></div>
+      </div>
+      <div>
+        <div class="g3" style="margin-bottom:7px">
+          <div class="card" style="text-align:center;padding:7px"><div style="font-size:18px;font-weight:700;color:var(--blue2)" id="aml-ev">—</div><div style="font-size:9px;color:var(--t3)">EFICACIA</div></div>
+          <div class="card" style="text-align:center;padding:7px"><div style="font-size:18px;font-weight:700;color:var(--red2)" id="aml-av">—</div><div style="font-size:9px;color:var(--t3)">APLASIA</div></div>
+          <div class="card" style="text-align:center;padding:7px"><div style="font-size:18px;font-weight:700;color:var(--amber2)" id="aml-wv">—</div><div style="font-size:9px;color:var(--t3)">VENTANA</div></div>
+        </div>
+        <div id="aml-reco" class="interp interp-a"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TUMORES SÓLIDOS -->
+<div id="p-solid" class="panel">
+  <div class="al al-w"><b>Tumores sólidos:</b> Barreras: ECM, heterogeneidad antigénica intratumoral, TME muy inmunosupresor, dificultad de tráfico del CAR-T.</div>
+  <div class="card"><div class="ct">ANTÍGENOS EN TUMORES SÓLIDOS</div><div id="solid-ag-g"></div></div>
+  <div class="card" id="solid-det" style="display:none"><div class="ct" id="solid-det-t">DETALLE</div><div id="solid-det-c"></div></div>
+  <div class="card"><div class="ct">ESTRATEGIAS PARA SUPERAR LAS BARRERAS</div><div id="solid-strat" style="font-size:10px;color:var(--t2);line-height:1.9"></div></div>
+</div>
+
+<!-- AUTOINMUNIDAD -->
+<div id="p-auto" class="panel">
+  <div class="al al-g"><b>CAMPO EMERGENTE 2024–2025:</b> CAR-T anti-CD19 en LES, esclerodermia, miastenia gravis (Müller/Schett, Erlangen). Remisiones profundas sostenidas. "Reset inmunológico".</div>
+  <div class="card"><div class="ct">ENFERMEDADES AUTOINMUNES</div><div id="auto-dis"></div></div>
+  <div class="card" id="auto-det" style="display:none"><div class="ct" id="auto-det-t">DETALLE</div><div id="auto-det-c"></div></div>
+  <div class="card"><div class="ct">DIFERENCIAS CLAVE vs ONCOLOGÍA</div><div id="auto-diff" style="font-size:10px;color:var(--t2);line-height:1.9"></div></div>
+</div>
+
+<!-- DOSIS -->
+<div id="p-dose" class="panel">
+  <div class="card"><div class="ct">CALCULADORA DOSIS & LINFODEPLECIÓN</div>
+    <div class="g2">
+      <div>
+        <div class="sr"><span class="sl">Peso real (kg)</span><input type="range" id="d-wt" min="10" max="120" value="60" oninput="updDose()"><span class="sv" id="v-wt">60 kg</span></div>
+        <div class="sr"><span class="sl">Talla (cm)</span><input type="range" id="d-ht" min="100" max="200" value="165" oninput="updDose()"><span class="sv" id="v-ht">165 cm</span></div>
+        <div class="sr"><span class="sl">Edad (años)</span><input type="range" id="d-ag" min="2" max="80" value="40" oninput="updDose()"><span class="sv" id="v-ag">40a</span></div>
+        <div class="sr"><span class="sl">ClCr (mL/min)</span><input type="range" id="d-cr" min="20" max="120" value="90" oninput="updDose()"><span class="sv" id="v-cr">90</span></div>
+      </div>
+      <div>
+        <div style="font-size:9px;color:var(--t3);margin-bottom:3px">Linfodepleción</div>
+        <div class="opts">
+          <div class="opt sel" id="ld-flucy" onclick="selLD('flucy',this)">Flu/Cy (estándar)</div>
+          <div class="opt" id="ld-cy" onclick="selLD('cy',this)">Cy solo</div>
+          <div class="opt" id="ld-bend" onclick="selLD('bend',this)">Bendamustina</div>
+        </div>
+        <div id="dose-res" style="margin-top:9px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="ct">ESQUEMA DETALLADO</div><div id="ld-det" style="font-size:10px;color:var(--t2);line-height:2"></div></div>
+</div>
+
+<!-- MANUFACTURA -->
+<div id="p-mfg" class="panel">
+  <div class="card"><div class="ct">SIMULADOR DE MANUFACTURA</div>
+    <div class="g2">
+      <div>
+        <div class="sr"><span class="sl">Calidad leucaféresis</span><input type="range" id="mf-lk" min="30" max="100" value="75" oninput="updMfg()"><span class="sv" id="v-lk">75%</span></div>
+        <div class="sr"><span class="sl">Efic. transducción</span><input type="range" id="mf-tr" min="20" max="90" value="60" oninput="updMfg()"><span class="sv" id="v-tr">60%</span></div>
+        <div class="sr"><span class="sl">Días expansión</span><input type="range" id="mf-d" min="7" max="21" value="10" step="1" oninput="updMfg()"><span class="sv" id="v-md">10d</span></div>
+        <div class="sr"><span class="sl">Ratio CD4:CD8</span><input type="range" id="mf-r" min="10" max="90" value="50" oninput="updMfg()"><span class="sv" id="v-mr">1:1</span></div>
+      </div>
+      <div>
+        <div class="ct" style="margin-bottom:5px">MÉTRICAS</div><div id="mfg-met"></div>
+        <div class="ct" style="margin:7px 0 5px">FENOTIPO</div><div id="mfg-phen"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="ct">PROCESO PASO A PASO</div><div id="mfg-proc"></div></div>
+</div>
+
+<!-- CRS/ICANS -->
+<div id="p-crs" class="panel">
+  <div class="card"><div class="ct">PREDICTOR CRS (ASTCT 2019)</div>
+    <div id="crs-gr" style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap"></div>
+    <div id="crs-i" class="interp"></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">FACTORES DE RIESGO</div><div id="crs-fac"></div></div>
+    <div class="card"><div class="ct">ICANS & MANEJO</div><div id="icans-s"></div></div>
+  </div>
+  <div class="card"><div class="ct">PROTOCOLO DE MANEJO</div><div id="crs-mgmt" style="font-size:10px;color:var(--t2);line-height:1.9"></div></div>
+</div>
+
+<!-- COSTO -->
+<div id="p-cost" class="panel">
+  <div class="card"><div class="ct">CALCULADORA QALY / ICER</div>
+    <div class="g2">
+      <div>
+        <div class="sr"><span class="sl">Edad (años)</span><input type="range" id="c-ag" min="5" max="75" value="40" oninput="updCost()"><span class="sv" id="v-cag">40a</span></div>
+        <div class="sr"><span class="sl">Esperanza vida base (a)</span><input type="range" id="c-le" min="5" max="40" value="20" oninput="updCost()"><span class="sv" id="v-cle">20a</span></div>
+        <div class="sr"><span class="sl">Costo manufactura (×$1k)</span><input type="range" id="c-mf" min="50" max="600" value="350" oninput="updCost()"><span class="sv" id="v-cmf">$350k</span></div>
+      </div>
+      <div>
+        <div class="sr"><span class="sl">P(RC a 2 años) %</span><input type="range" id="c-rc" min="10" max="90" value="50" oninput="updCost()"><span class="sv" id="v-crc">50%</span></div>
+        <div class="sr"><span class="sl">Utilidad en RC (0–1)</span><input type="range" id="c-ut" min="50" max="100" value="75" oninput="updCost()"><span class="sv" id="v-cut">0.75</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card" style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--blue2)" id="c-qaly">—</div><div style="font-size:9px;color:var(--t3)">QALYs GANADOS</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--purple2)" id="c-icer">—</div><div style="font-size:9px;color:var(--t3)">ICER ($/QALY)</div></div>
+    <div class="card" style="text-align:center"><div style="font-size:24px;font-weight:700" id="c-ce">—</div><div style="font-size:9px;color:var(--t3)">COSTO-EFECTIVO</div></div>
+  </div>
+  <div class="card"><div class="ct">ANÁLISIS</div><div id="cost-i" class="interp"></div></div>
+</div>
+
+<!-- NCT -->
+<div id="p-nct" class="panel">
+  <div class="card"><div class="ct">BASE DE DATOS — ENSAYOS CAR-T ACTIVOS</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">
+      <select id="nct-ag" onchange="filterNCT()" style="padding:3px 8px;background:var(--bg3);color:var(--t1);border:1px solid var(--b2);border-radius:var(--r);font-family:inherit;font-size:10px">
+        <option value="all">Todos antígenos</option><option value="cd19">CD19</option><option value="cd22">CD22</option>
+        <option value="biv">CD19/CD22</option><option value="bcma">BCMA</option><option value="cll1">CLL-1</option><option value="her2">HER2</option>
+      </select>
+      <select id="nct-pa" onchange="filterNCT()" style="padding:3px 8px;background:var(--bg3);color:var(--t1);border:1px solid var(--b2);border-radius:var(--r);font-family:inherit;font-size:10px">
+        <option value="all">Todas patologías</option><option value="ball">B-ALL</option><option value="dlbcl">DLBCL</option>
+        <option value="mm">Mieloma</option><option value="aml">LMA</option><option value="auto">Autoinmune</option><option value="solid">Sólido</option>
+      </select>
+      <select id="nct-st" onchange="filterNCT()" style="padding:3px 8px;background:var(--bg3);color:var(--t1);border:1px solid var(--b2);border-radius:var(--r);font-family:inherit;font-size:10px">
+        <option value="all">Todos estados</option><option value="recruiting">Reclutando</option>
+        <option value="active">Activo</option><option value="completed">Completado</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="ctab"><thead><tr><th>NCT ID</th><th>Título</th><th>Antígeno</th><th>Patología</th><th>Fase</th><th>Estado</th><th>Centro</th></tr></thead>
+      <tbody id="nct-body"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="p-quiz" class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+    <div style="font-size:11px;color:var(--t2)">Pregunta <span id="q-num">1</span>/<span id="q-total">10</span></div>
+    <div style="font-size:13px;font-weight:700;color:var(--blue2)">Score: <span id="q-score">0</span></div>
+    <button class="btn" onclick="restartQuiz()">REINICIAR</button>
+  </div>
+  <div id="quiz-c"></div>
+</div>
+
+<!-- MAPA CONCEPTUAL -->
+<div id="p-cmap" class="panel">
+  <div class="card"><div class="ct">MAPA BIOLOGÍA CAR-T — Click en cualquier nodo</div>
+    <canvas id="cmap-cv" height="390" style="cursor:pointer"></canvas>
+    <div id="cmap-info" class="interp" style="margin-top:7px;min-height:38px">Hacé click en un nodo para ver su descripción molecular completa.</div>
+  </div>
+</div>
+
+<!-- GLOSARIO -->
+<div id="p-glos" class="panel">
+  <div class="card" style="margin-bottom:8px"><div class="ct">BUSCAR ENTRE 40+ TÉRMINOS</div>
+    <input type="text" id="gl-search" placeholder="Buscar término..." oninput="filterGlos()" style="width:100%;padding:6px 9px;background:var(--bg3);color:var(--t1);border:1px solid var(--b2);border-radius:var(--r);font-family:inherit;font-size:11px;outline:none">
+  </div>
+  <div class="glos-grid" id="glos-g"></div>
+</div>
+
+<!-- CLAUDE AI -->
+<div id="p-ai" class="panel">
+  <div class="al al-p" style="margin-bottom:8px">
+    <b>◈ Claude AI integrado:</b> Consultá sobre el diseño CAR-T activo, diferencias entre estrategias, conceptos moleculares o interpretaciones clínicas.
+  </div>
+  <div class="ai-chat">
+    <div class="ai-hdr">◈ CLAUDE SONNET — ANÁLISIS CAR-T EN TIEMPO REAL</div>
+    <div class="ai-msgs" id="ai-msgs">
+      <div class="ai-msg ass">Listo para analizar tu diseño CAR-T. ¿En qué te ayudo?</div>
+    </div>
+    <div class="ai-ir">
+      <input type="text" class="ai-in" id="ai-in" placeholder="Ej: ¿Por qué el VHH bivalente supera al scFv para BCMA?" onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="btn btn-pu" onclick="sendAI()">ENVIAR</button>
+      <button class="btn" onclick="clearAI()">LIMPIAR</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:8px"><div class="ct">CONSULTAS SUGERIDAS</div><div id="ai-sugg" style="display:flex;flex-wrap:wrap;gap:5px"></div></div>
+</div>
+
+<!-- COMPARAR -->
+<div id="p-compare" class="panel">
+  <div id="saved-list"></div>
+  <div id="comp-wrap" style="margin-top:9px;overflow-x:auto"></div>
+  <div style="font-size:10px;color:var(--t3);margin-top:6px">Guardá diseños desde el panel "DISEÑO" para compararlos.</div>
+</div>
+
+<!-- EXPORTAR -->
+<div id="p-export" class="panel">
+  <div class="card"><div class="ct">INFORME TÉCNICO COMPLETO</div><div id="exp-pre" class="exp-pre"></div></div>
+  <div class="fe">
+    <button class="btn btn-g" onclick="copyRep()">COPIAR INFORME</button>
+    <button class="btn btn-p" onclick="exportJSON()">EXPORTAR JSON</button>
+  </div>
+  <div id="cp-ok" style="text-align:right;font-size:10px;color:var(--green2);margin-top:4px;display:none">✓ Copiado</div>
+</div>
+
+</div></div>
+
+<script>
+// ════════════════════════════════════════
+// ESTADO GLOBAL
+// ════════════════════════════════════════
+const S={cellType:'t',strat:'cd19',bindType:'scfv',hinge:'cd8',tm:'cd8',costim:'41bb',signal:'cd3z',safety:'ikd',vector:'lv',pathology:'ball',ko:{pd1:false,lag3:false,tim3:false,ctla4:false},armor:[],saved:[],history:[]};
+let quizSt={cur:0,score:0,answered:false};let ldScheme='flucy';let cmapNodes=[];
+
+// ════════════════════════════════════════
+// DATOS
+// ════════════════════════════════════════
+const PD={ball:{label:'B-ALL Pediátrico',info:'CD19: 95–100%, CD22: 90–95%. RC CAR-T-CD19: 81% (ELIANA). Escape CD19: 15–30%. TME poco inmunosupresor.',immune:25},llab:{label:'LLA-B Adultos',info:'CD19: 90–100%, CD22: 80–90%. RC: 67–85%. Mayor escape (35–50%). ZUMA-3: OS12m 61%.',immune:45},dlbcl:{label:'DLBCL Refractario',info:'CD19: 85–95%. RC largo plazo: 30–40%. TME muy supresor. ZUMA-1 OS4y: 44%.',immune:70},mm:{label:'Mieloma Múltiple',info:'BCMA: 90–100%. Cilta-cel VHH: ORR 98%, DOR 34.9m. Ide-cel scFv: ORR 73%, DOR 8.8m. GPRC5D emergente.',immune:40},aml:{label:'LMA (sin CAR-T aprobado)',info:'CLL-1: 92% blastos/20% HSC. Sin CAR-T aprobado. Antigen sharing es la barrera principal.',immune:60},solid:{label:'Tumores Sólidos',info:'HER2, GD2, MSLN, EGFRvIII. Barreras: ECM, heterogeneidad, TME supresor.',immune:80},auto:{label:'Autoinmunidad',info:'CAR-T anti-CD19 en LES/esclerodermia/MG (Müller/Schett Erlangen 2021–2024). Reset inmunológico.',immune:0}};
+
+const STRAT_I={cd19:'CD19 (proteína tipo II, 95kDa). Pre-B a B maduro. Tisagenlecleucel, axicabtagene, lisocabtagene. Escape: 30–50%.',cd22:'CD22 (sialoadhesin). Regulador negativo BCR. m971: Kd 0.1nM, exón 12. Clave post-CAR-T-CD19.',biv:'Tandem CD19/CD22. P(escape)=P(CD19)×P(CD22). Schultz Nat Med 2019: RC 64%.',bcma:'BCMA (TNFRSF17). Receptor APRIL/BAFF. Shedding ADAM10 → sBCMA. Cilta-cel (VHH biv.): DOR 34.9m.',gprc5d:'GPRC5D. GPCR huérfano. Sin shedding. Activo post-escape BCMA. Otecicel.',cll1:'CLL-1/CLEC12A. 92% blastos/20% HSC. Mejor candidato LMA.',her2:'HER2/ErbB2. RTK. Mama 25–30%, gástrico 15%, GBM. CAR-T en Fase I.',gd2:'GD2 (gangliósido). Neuroblastoma 100%. Dinutuximab aprobado.'};
+
+const BT_I={scfv:'scFv: VH–(G4S)₃–VL, ~27kDa. Estándar clínico. Susceptible al shedding de BCMA.',vhh2:'VHH bivalente: 2× nanobody llama tándem, Kd ~0.1nM, 2 epítopos BCMA. Como cilta-cel. DOR 4×.',vhh1:'VHH monoválente: 1 nanobody ~15kDa. Sin VL. Mejor que scFv, inferior al bivalente.',fab:'Fab: ~50kDa. Mayor estabilidad vs scFv. Sin shedding del dominio Fc.',darpin:'DARPin: ankyrina repeat, ~10kDa. Sin Fc. Kd pM–nM. Sin riesgo fratricide.'};
+
+const CO_I={'41bb':'4-1BB → TRAF1/2 → NF-κB → OXPHOS → Tcm/Tscm. Persistencia prolongada. Base tisagenlecleucel/cilta-cel.',cd28:'CD28 → PI3K-δ → AKT → mTOR → glucólisis → Teff. Expansión rápida. Mayor exhaustion. Base axicabtagene.',ox40:'OX40 → TRAF2/3/5 → NF-κB. Supervivencia T prolongada. En investigación.',icos:'ICOS → PI3K-δ → Th17/Tfh. CAR pancreático en investigación.',dual:'4-1BB+CD28 Gen3: máxima señal. Riesgo CRS G3-4 aumentado.',cd27:'CD27 → TRAF5 → NF-κB. Similar 4-1BB, señal más débil. CAR-CD22 pediátrico NCI.'};
+
+const VEC_I={lv:'Lentiviral: integración semialeatoria, ~8kb. Estándar: Kymriah, Yescarta, Breyanzi.',rv:'γ-Retroviral: mayor eficiencia transducción. Riesgo mutagénesis insercional teórico.',aav:'AAV: episomal, ~4.7kb limitante. Para edición CRISPR+knockin.',pb:'PiggyBac: transposón, sin límite tamaño. Sin virus. Ideal CARs complejos.',mrna:'ARNm transitorio: actividad CAR 5–7 días. Sin integración. Para AML o bridge therapy.'};
+
+const ARMORED_P=[{id:'il15',n:'IL-15 secretada',col:'#2ed87a',mech:'IL-15 autocrina/paracrina → JAK1/STAT5 → supervivencia NK y T sin IL-2. Retrasa exhaustion.',e:10,p:15,t:5,x:-8},{id:'il21',n:'IL-21 secretada',col:'#38a4ff',mech:'IL-21 → JAK1/TYK2/STAT3 → diferenciación Tfh/Th17. Efecto sinérgico con 4-1BB en linfoma.',e:8,p:12,t:3,x:-5},{id:'il12',n:'IL-12 armored (TRUCK)',col:'#c084fc',mech:'IL-12 → STAT4 → IFN-γ masivo → activación macrófagos M1. Muy potente. Alto riesgo toxicidad.',e:18,p:5,t:20,x:5},{id:'apdl1',n:'Anti-PD-L1 secretado',col:'#fbbf24',mech:'ScFv anti-PD-L1 secretado bloquea checkpoint localmente en el TME. Sinergia con KO de PD-1.',e:12,p:10,t:8,x:-12},{id:'none',n:'Sin payload (estándar)',col:'#6b7280',mech:'CAR Gen2 o Gen3 estándar sin transgenes adicionales.',e:0,p:0,t:0,x:0}];
+
+const KO_DATA=[{id:'pd1',n:'PD-1 KO',gene:'PDCD1',mech:'PD-1/PD-L1 → SHP1/2 → inhibe ZAP-70/CD28',e:10,p:8,x:-8,t:5,risk:'Riesgo autoinmunidad.'},{id:'lag3',n:'LAG-3 KO',gene:'LAG3',mech:'LAG-3/MHC-II → KIEELE → inhibe Ca²⁺',e:7,p:0,x:-5,t:0,risk:'Menor riesgo autoinmune.'},{id:'tim3',n:'TIM-3 KO',gene:'HAVCR2',mech:'TIM-3/Galectin-9 → Bat3 → inhibe TCR',e:5,p:0,x:0,t:0,risk:'TIM-3 también marca Teff terminales.'},{id:'ctla4',n:'CTLA-4 KO',gene:'CTLA4',mech:'CTLA-4 compite CD28/B7 → inhibe coestimulación',e:8,p:0,x:0,t:8,risk:'Mayor riesgo autoinmune.'}];
+
+const MM_AG={bcma:{n:'BCMA',col:'#38a4ff',blast:90,norm:5,shed:true,orr_s:73,orr_v:98,dor_s:8.8,dor_v:34.9},gprc5d:{n:'GPRC5D',col:'#c084fc',blast:85,norm:3,shed:false,orr_s:71,orr_v:71,dor_s:14,dor_v:14},fcrh5:{n:'FcRH5',col:'#2ed87a',blast:92,norm:8,shed:false,orr_s:54,orr_v:62,dor_s:8,dor_v:12},cd38:{n:'CD38',col:'#fbbf24',blast:95,norm:25,shed:false,orr_s:50,orr_v:58,dor_s:7,dor_v:10},slamf7:{n:'SLAMF7',col:'#f472b6',blast:88,norm:15,shed:false,orr_s:45,orr_v:52,dor_s:6,dor_v:9}};
+
+const AML_AG={cll1:{n:'CLL-1',col:'#2ed87a',blast:92,hsc:20,ith:42,window:58,detail:'Mejor candidato. Mejor ratio blastos/HSC. Ensayos activos Guangzhou y COG.'},tim3:{n:'TIM-3',col:'#f472b6',blast:65,hsc:8,ith:28,window:72,detail:'Baja en HSC → mayor ventana. KO TIM-3 + CAR TIM-3 sinérgico.'},cd44v6:{n:'CD44v6',col:'#22d3ee',blast:75,hsc:15,ith:35,window:65,detail:'Isoforma v6. Baja en HSC. Toxicidad cutánea. Casucci Blood 2013.'},flt3:{n:'FLT3',col:'#c084fc',blast:70,hsc:45,ith:58,window:42,detail:'Mutado en ~30% AML. Sinérgico con gilteritinib.'},cd123:{n:'CD123',col:'#fb923c',blast:78,hsc:55,ith:70,window:30,detail:'IL-3Rα. Mayor expresión HSC que CLL-1. Ventana más estrecha.'},cd33:{n:'CD33',col:'#f87171',blast:88,hsc:65,ith:82,window:18,detail:'Alta en blastos Y en HSC → aplasia inevitable sin rescate.'}};
+
+const AML_SCENARIOS=[{rank:1,n:'CLL-1 + TCMH rescate planificado',eff:62,aplasia:42,feas:78,col:'#2ed87a',detail:'Mejor ratio blastos/HSC. TCMH alogénico para rescatar hematopoyesis post-CAR.'},
+{rank:2,n:'FLT3 CAR + Gilteritinib (AML FLT3+)',eff:58,aplasia:58,feas:65,col:'#c084fc',detail:'Solo AML FLT3-ITD. Sinergia CAR + TKI. Datos preclínicos sólidos.'},
+{rank:3,n:'AND gate CLL-1+/CD34−',eff:55,aplasia:20,feas:60,col:'#38a4ff',detail:'CAR split activa solo si CLL-1+ Y marcador HSC-negativo. Máxima especificidad.'},
+{rank:4,n:'CAR ARNm transitorio CD33 + TCMH',eff:45,aplasia:30,feas:58,col:'#fbbf24',detail:'ARNm: actividad 5–7 días → aplasia limitada. Para puente a TCMH.'},
+{rank:5,n:'CAR-NK CLL-1 alogénico',eff:50,aplasia:25,feas:55,col:'#22d3ee',detail:'NK vida media corta → aplasia transitoria. Off-the-shelf. Sin GvHD.'},
+{rank:6,n:'KO CD33 en HSC + CAR-T-CD33',eff:72,aplasia:15,feas:45,col:'#f472b6',detail:'CRISPR en HSC donante → CD33-KO → trasplante → CAR-T libre de aplasia.'},
+{rank:7,n:'TIM-3 CAR + KO TIM-3 en CAR-T',eff:48,aplasia:18,feas:42,col:'#ffd700',detail:'KO TIM-3 (previene exhaustion) + CAR TIM-3 como blanco. Baja expresión HSC.'}];
+
+const SOLID_AG={her2:{n:'HER2/ErbB2',col:'#38a4ff',tumor:'Mama 25%, gástrico 15%, GBM',expr:75,normal:15,detail:'RTK familia ErbB. CAR-T HER2 en GBM (Johnson Nat Med 2021): RC parciales. Barrera: BBB, cardiotoxicidad.',barriers:'Expresión en cardiomiocitos. Heterogeneidad intratumoral. BBB.',trials:'NCT04660929 (GBM), NCT03740256 (mama)'},gd2:{n:'GD2 (gangliósido)',col:'#c084fc',tumor:'Neuroblastoma 100%, sarcoma, melanoma',expr:90,normal:5,detail:'Dinutuximab aprobado. CAR-T GD2: Heczey JCI 2017.',barriers:'SNP → neurotoxicidad. Antígeno no proteico.',trials:'NCT02107963, NCT04119024'},msln:{n:'Mesotelina (MSLN)',col:'#2ed87a',tumor:'Mesotelioma pleural, páncreas, ovario',expr:80,normal:10,detail:'MESO trial (June Penn): primeros CAR-T MSLN. Desmoplasia extrema en páncreas.',barriers:'Desmoplasia. MSLN soluble (efecto decoy). TME supresor.',trials:'NCT01355965, NCT03323944'},egfrviii:{n:'EGFRvIII',col:'#fbbf24',tumor:'Glioblastoma multiforme (GBM)',expr:35,normal:0,detail:'Deleción exones 2–7. 100% específico tumoral. Solo 35% GBM. Pérdida post-tratamiento.',barriers:'Solo 35% GBM. Pérdida post-tratamiento. BBB.',trials:'NCT02209376 (completado)'},magea4:{n:'MAGE-A4 / NY-ESO-1',col:'#22d3ee',tumor:'Sarcoma sinovial, mieloma, pulmón',expr:60,normal:0,detail:'Antígenos cancer-testis. TCR-T (no CAR-T). ADP-A2M4 Fase II: ORR 24%.',barriers:'Intracelular → requiere TCR. HLA-A*02:01 restrictivo.',trials:'NCT03399448, NCT04044560'}};
+
+const AUTO_DIS={les:{n:'LES (Lupus Eritematoso Sistémico)',col:'#38a4ff',target:'CD19 (células B autorreactivas)',detail:'Müller/Schett Erlangen (Cell 2021): 5 pacientes. Remisión completa libre de drogas a 12+ meses.',mech:'Depleciona células B autorreactivas → repoblación desde HSC con repertorio limpio.'},ssc:{n:'Esclerodermia (SSc)',col:'#c084fc',target:'CD19 (células B pro-fibróticas)',detail:'Müller et al Lancet 2023: 3 pacientes. Remisión de fibrosis y autoanticuerpos. Regresión por biopsia.',mech:'Depleción B → reducción TGF-β → regresión fibrosis establecida.'},mg:{n:'Miastenia Gravis (MG)',col:'#2ed87a',target:'CD19 / células plasmáticas anti-AChR',detail:'Anti-AChR cayeron >90%. Remisión clínica sin piridostigmina.',mech:'Depleción precursores B → reducción anticuerpos anti-AChR → remisión neuromuscular.'},ar:{n:'Artritis Reumatoide / AIJ',col:'#fbbf24',target:'CD19 (células B sinoviales)',detail:'AIJ pediátrica (Erlangen): remisiones completas. AR adultos: primeros casos 2024.',mech:'Depleción B sinoviales → reducción anti-CCP/FR → remisión articular.'}};
+
+const NCT_DB=[{id:'NCT02315612',title:'CAR-T anti-CD22 (m971) leucemia B',ag:'cd22',pa:'ball',phase:'I',status:'completed',center:'NCI/NIH'},{id:'NCT03289455',title:'CAR-T bivalente CD19/CD22 B-ALL pediátrico',ag:'biv',pa:'ball',phase:'I/II',status:'completed',center:'Stanford'},{id:'NCT02348216',title:'ZUMA-1: Axicabtagene en DLBCL R/R',ag:'cd19',pa:'dlbcl',phase:'I/II',status:'completed',center:'Kite/UCLA'},{id:'NCT04018716',title:'CAR-T tandem CD19/CD22 en LLA-B adultos',ag:'biv',pa:'ball',phase:'I/II',status:'recruiting',center:'Peking University'},{id:'NCT03631576',title:'CLL-1 CAR-T en LMA pediátrica R/R',ag:'cll1',pa:'aml',phase:'I/II',status:'active',center:'Guangzhou ICH'},{id:'NCT05339620',title:'CAR-NK anti-CD19 iPSC-NK en B-ALL',ag:'cd19',pa:'ball',phase:'I',status:'recruiting',center:'MD Anderson'},{id:'NCT04150497',title:'TRANSCEND: Liso-cel en LLC/SLL',ag:'cd19',pa:'ball',phase:'I/II',status:'active',center:'Bristol/Juno'},{id:'NCT04660929',title:'HER2 CAR-T en glioblastoma recurrente',ag:'her2',pa:'solid',phase:'I',status:'recruiting',center:'Penn/Baylor'},{id:'NCT05765006',title:'CAR-T anti-CD19 en LES/esclerodermia',ag:'cd19',pa:'auto',phase:'I/II',status:'recruiting',center:'Erlangen/multicéntrico'},{id:'NCT03466320',title:'FLT3 CAR-T en LMA R/R',ag:'cll1',pa:'aml',phase:'I',status:'active',center:'Ohio State'},{id:'NCT04279717',title:'Co-infusión CAR-T-CD19+CD22 en B-ALL',ag:'biv',pa:'ball',phase:'I',status:'active',center:'NCI'},{id:'NCT05185453',title:'TIM-3 CAR-T + anti-PD-1 en LMA R/R',ag:'cll1',pa:'aml',phase:'I',status:'recruiting',center:'UCSF/Stanford'},{id:'NCT04619433',title:'CARTITUDE-5: Cilta-cel línea 1 MM',ag:'bcma',pa:'mm',phase:'III',status:'active',center:'J&J/Legend multicéntrico'},{id:'NCT05373888',title:'CAR-T anti-CD19 en miastenia gravis',ag:'cd19',pa:'auto',phase:'I',status:'recruiting',center:'Erlangen'},{id:'NCT03399448',title:'MAGE-A4 TCR-T en sarcoma sinovial',ag:'her2',pa:'solid',phase:'II',status:'active',center:'Adaptimmune multicéntrico'},{id:'NCT05168852',title:'Bivalente CD19/CD22 Gen3 dual adultos',ag:'biv',pa:'ball',phase:'I',status:'recruiting',center:'CAMS Beijing'},{id:'NCT04626726',title:'VHH nanobody CAR-T CD19 linfoma B',ag:'cd19',pa:'dlbcl',phase:'I',status:'recruiting',center:'Guangzhou ICH'}];
+
+const QUIZ_DB=[
+{q:'¿Por qué cilta-cel (VHH bivalente) tiene DOR 4× mayor que ide-cel (scFv) en mieloma BCMA?',opts:['Usa coestimulatorio diferente','Kd ~0.1nM vs ~10nM + bivalencia intra-BCMA → compite con sBCMA soluble eficazmente','4-1BB es más potente en cilta-cel','Cilta-cel usa más ITAMs'],correct:1,exp:'La diferencia es la afinidad 100× mayor del VHH bivalente (Kd ~0.1nM vs ~10nM del scFv). Los 2 VHH reconocen 2 epítopos distintos del mismo BCMA → avidez exponencial. sBCMA >400 ng/mL neutraliza el scFv de ide-cel pero no al VHH de cilta-cel. DOR: 34.9m vs 8.8m (CARTITUDE-1 vs KarMMa).'},
+{q:'¿Cuál es el principal obstáculo para el CAR-T en leucemia mieloide aguda (LMA)?',opts:['No hay anticuerpos contra antígenos AML','Antigen sharing: los antígenos AML también se expresan en HSC CD34+ → aplasia medular','Las células AML no expresan moléculas coestimuladoras','El CAR-T no puede ingresar a la médula ósea'],correct:1,exp:'CD33 (88% blastos, 65% HSC), CD123 (78%, 55%), CLL-1 (92%, 20%). Un CAR efectivo contra LMA daña inevitablemente la hematopoyesis normal. CLL-1 tiene el mejor ratio diferencial. Estrategias: TCMH de rescate, ARNm transitorio, AND gate, KO del gen en HSC donante.'},
+{q:'¿Qué es el BCMA shedding?',opts:['Pérdida de BCMA por mutación tumoral','Clivaje del ectodominio por ADAM10/TACE generando sBCMA soluble que neutraliza el CAR','Downregulation transcripcional de BCMA','Internalización de BCMA al lisosoma'],correct:1,exp:'ADAM10/17 (TACE) cliva el ectodominio de BCMA (~14kDa) al plasma como sBCMA. Actúa como decoy: compite con las células tumorales por el CAR. A Kd 10nM (ide-cel/scFv) el sBCMA >400 ng/mL satura el CAR. A Kd 0.1nM (cilta-cel/VHH bivalente) el impacto es mínimo.'},
+{q:'¿Cuál es la paradoja de la neurotoxicidad tardía de cilta-cel (CAPA)?',opts:['Es más tóxico por su coestimulatorio','La alta afinidad del VHH que lo hace efectivo contra el tumor puede activarse con mínima expresión de BCMA en neuronas','No tiene iCasp9','La neurotoxicidad se debe a la bisagra IgG1'],correct:1,exp:'Cilta-cel tiene MENOS CRS agudo (4% vs 6%) e ICANS agudo (1% vs 3%) que ide-cel. Sin embargo, ~5% de neurotoxicidad tardía (CAPA). Hipótesis: el VHH con Kd 0.1nM puede activarse con niveles mínimos de BCMA en neuronas periféricas BCMA-low.'},
+{q:'¿Qué ventaja ofrece el CAR-T en enfermedades autoinmunes?',opts:['Elimina células T autorreactivas de por vida','Depleciona células B autorreactivas → repoblación desde HSC con repertorio limpio sin autorreactividad','Produce IL-10 que suprime la respuesta autoinmune','Activa Tregs que suprimen la autoinmunidad'],correct:1,exp:'Müller/Schett Erlangen (Cell 2021): CAR-T-CD19 depleciona células B → ~6 meses sin B → repoblación desde HSC naïve sin la autorreactividad establecida → remisión sostenida sin inmunosupresores crónicos. El "reset inmunológico" es el concepto clave.'},
+{q:'¿Por qué 4-1BB da mayor persistencia que CD28?',opts:['Activa PI3K → AKT → mTOR → glucólisis (Teff)','Señaliza via TRAF1/2 → NF-κB → OXPHOS → diferenciación Tcm/Tscm con metabolismo oxidativo','Aumenta expresión de PD-1','Reduce fosforilación de CD3ζ'],correct:1,exp:'4-1BB activa TRAF1/2 → NF-κB + MAPK induciendo OXPHOS con mayor densidad mitocondrial → diferenciación Tcm y Tscm de mayor longevidad. CD28 → PI3K/mTOR → glucólisis → Teff de vida corta con mayor exhaustion. ELIANA: detección CAR-T a 12m en 79% respondedores (tisagenlecleucel, 4-1BB).'},
+{q:'¿Cuál es el antígeno con mejor ratio blastos/HSC en LMA?',opts:['CD33 (88% blastos, 65% HSC)','CLL-1/CLEC12A (92% blastos, 20% HSC) por expresión diferencial más favorable','CD123 (78%, 55%)','TIM-3 (65%, 8%)'],correct:1,exp:'CLL-1 (CLEC12A): 92% en blastos AML vs solo 20% en HSC CD34+. Índice de Toxicidad Hematopoyética (ITH): 42/100 vs CD33 (82/100). Ventana terapéutica: 58%. Wang J Blood 2018: RC en AML pediátrica R/R con toxicidad manejable.'},
+{q:'¿Qué es un Armored CAR (Gen4/TRUCK)?',opts:['CAR con dos coestimulatorios','CAR con un transgén adicional (citoquina/anticuerpo) bajo promotor NFAT, activado al reconocer el antígeno','CAR que expresa PD-1 adicional','CAR con VHH en lugar de scFv'],correct:1,exp:'Gen4/TRUCK: al activarse el CAR por reconocimiento antigénico, el promotor NFAT activa simultáneamente el payload (IL-15, IL-21, IL-12, anti-PD-L1). IL-15 sostiene proliferación sin IL-2. IL-12 repolariza TAMs M2→M1 en el TME. Anti-PD-L1 bloquea checkpoint localmente. El CAR se convierte en fábrica de citoquinas in situ.'},
+{q:'¿Cuál es el criterio ASTCT 2019 para CRS Grado 2?',opts:['Solo fiebre ≥38°C','Fiebre + hipotensión que responde a fluidos SIN vasopresores, O hipoxia que requiere O2 ≤40%','Hipotensión que requiere vasopresores','Falla orgánica múltiple'],correct:1,exp:'ASTCT 2019 CRS: G1 (fiebre ≥38°C), G2 (fiebre + hipotensión SIN vasopresores, O hipoxia con O2 ≤40%), G3 (hipotensión requiere vasopresores, O hipoxia O2 >40%), G4 (vasopresores múltiples, ventilación mecánica, falla orgánica). Tratamiento G2: tocilizumab 8mg/kg IV ± dexametasona.'},
+{q:'¿Por qué el VHH nanobody accede mejor a epítopos crípticos que el scFv?',opts:['Es más pequeño','Por su CDR3 más larga con estructura asa estabilizada por cisteínas adicionales, accede a cavidades enzimáticas y epítopos membrana-proximales','No tiene cadena liviana que interfiera','Por su mayor termoestabilidad'],correct:1,exp:'El VHH tiene CDR3 más larga (promedio 16 aa vs 12 aa en VH humano) con puentes disulfuro adicionales (VH37-VH47 y VH44-VH94, exclusivos de camélidos). Esta estructura penetra cavidades hidrofóbicas y epítopos membrana-proximales inaccesibles para los 6 CDRs del scFv.'}
+];
+
+const GLOS=[{t:'scFv',d:'Single-chain variable fragment',f:'VH–(G4S)₃–VL. ~27 kDa. Estándar en todos los CARs aprobados excepto cilta-cel. Riesgo de agregación por interfaz VH-VL hidrofóbica.'},
+{t:'VHH (Nanobody)',d:'Dominio único cadena pesada camélido',f:'~15 kDa. Sin VL. CDR3 más larga con estructura asa protruida. Kd ~0.1nM en cilta-cel. Bivalente en cilta-cel → avidez cuasi-irreversible con BCMA.'},
+{t:'ITAM',d:'Immunoreceptor Tyrosine Activation Motif',f:'YxxL/I–x6-8–YxxL/I. CD3ζ: 3 ITAMs. DAP12: 2 ITAMs. Fosforilación por Lck → ZAP-70 → PLCγ1 → Ca²⁺/NFAT + NF-κB + Ras/MAPK.'},
+{t:'4-1BB (CD137)',d:'Coestimulatorio pro-memoria oxidativo',f:'TRAF1/2 → NF-κB + MAPK → OXPHOS → Tcm/Tscm. Mayor densidad mitocondrial. Persistencia prolongada. Base tisagenlecleucel/cilta-cel.'},
+{t:'CD28',d:'Coestimulatorio pro-efector glucolítico',f:'PI3K-δ → AKT → mTOR → glucólisis aeróbica → Teff. Expansión rápida inicial. Mayor exhaustion crónico. Base axicabtagene/brexucabtagene.'},
+{t:'CRS',d:'Cytokine Release Syndrome',f:'ASTCT 2019: G1 fiebre ≥38°C, G2 +hipotensión/hipoxia sin vasopresores, G3 vasopresores/O2 alto, G4 falla orgánica. Tratamiento: tocilizumab ± dexametasona.'},
+{t:'ICANS',d:'Immune Effector Cell Neurotoxicity',f:'Escala ICE 0–10. Disfunción BBB. G1-2: monitoreo. G3-4: dexametasona IV. CAPA (cilta-cel): neurotoxicidad tardía por VHH alta afinidad en neuronas BCMA-low.'},
+{t:'BCMA shedding',d:'Liberación ectodominio BCMA por ADAM10/TACE',f:'ADAM10/17 cliva BCMA en región juxtamembrana → sBCMA soluble. Actúa como decoy. sBCMA >400 ng/mL: peor ORR/DOR con scFv (ide-cel). VHH bivalente (Kd 0.1nM): resistente.'},
+{t:'TOX',d:'Master regulator del exhaustion T',f:'Factor de transcripción HMG-box. TOX+ marca células con reducida capacidad efectora. Inducido por NFAT crónico. TOX+/TCF1- = Tex terminal irreversible.'},
+{t:'TCF1 (TCF7)',d:'Marcador de progenitor exhausto (Tpex)',f:'TCF1+ marca Tpex con capacidad proliferativa residual → responde a anti-PD-1. TCF1- marca Tex terminal sin recuperación. 4-1BB preserva mayor proporción TCF1+.'},
+{t:'TME',d:'Tumor Microenvironment',f:'Tregs (FoxP3+), MDSCs (CD11b+Gr1+), TAMs M2 (CD163+), PD-L1, TGF-β, IDO, IL-10. Principal barrera en tumores sólidos y DLBCL.'},
+{t:'iCasp9',d:'Switch suicida inducible',f:'Casp9 F36V dimeriza con AP1903 (rimiducid, 0.4mg/kg IV) → oligomerización → Casp3/7 → apoptosis >90% de CAR-T en <24h. Di Stasi NEJM 2011: validación clínica.'},
+{t:'TRUCK/Gen4 Armored',d:'CAR con payload adicional vía NFAT',f:'Transgén (IL-15, IL-21, IL-12, anti-PD-L1) bajo promotor NFAT. Al activarse el CAR, se produce el payload simultáneamente. Modifica el TME in situ.'},
+{t:'MRD',d:'Minimal Residual Disease',f:'Flow ≥10⁻⁴, qPCR BCR-ABL1, NGS. MRD neg post-CAR-T = mejor predictor de DOR prolongada. Tisagenlecleucel B-ALL: MRD neg 81%.'},
+{t:'QALY',d:'Quality-Adjusted Life Year',f:'Año vida ajustado por utilidad (0–1). ICER <$50k/QALY: muy costo-efectivo. $50k–$150k: costo-efectivo en oncología. >$150k: evaluación individual.'},
+{t:'Antigen escape',d:'Pérdida del antígeno blanco post-CAR',f:'CD19: escape en 30–50% recaídas (splicing exón 2, mutación, lineage switch). CD22: menos frecuente. Bivalente: escape = P(CD19)×P(CD22). BCMA: downregulation en ~30%.'},
+{t:'PD-1/PD-L1',d:'Eje de checkpoint principal en CAR-T',f:'PD-1 en Teff; PD-L1 en tumor/estroma. SHP1/SHP2 → desfosforilación ZAP-70/CD28 → inhibición. KO de PD-1: +10% eficacia, +8% persistencia, riesgo autoinmunidad.'},
+{t:'Linfodepleción',d:'Quimioterapia pre-infusión CAR-T',f:'Flu 25–30mg/m²/día ×3d + Cy 300–900mg/m²/día. Crea espacio inmunológico: elimina Tregs, aumenta IL-7/IL-15 homeostáticas, favorece expansión CAR-T.'},
+{t:'Bisagra CD8α',d:'Hinge rígida 45aa para epítopos proximales',f:'Rígida. Epítopos membrana-proximales (m971 CD22 exón 12). Baja activación tónica. Sin dominio Fc → sin activación NK. Estándar tisagenlecleucel.'},
+{t:'IgG1-CH2CH3',d:'Hinge larga 229aa para epítopos distales',f:'Flexible. Epítopos distales. Dominio Fc activo → FcγRIII en NK → activación inespecífica. Mutar L234A/L235A elimina unión Fc sin perder estructura.'},
+{t:'CLL-1 (CLEC12A)',d:'Mejor candidato antígeno LMA',f:'92% blastos AML, 20% HSC CD34+. ITH 42/100. Ventana terapéutica 58%. Wang J Blood 2018. Ensayos activos: NCT03631576 (Guangzhou), COG.'},
+{t:'CAPA',d:'Cilta-cel Associated Neurotoxicity',f:'5% de casos. D+30–100 post-infusión. Parkinsonismo, deterioro cognitivo. Hipótesis: VHH Kd 0.1nM activo en neuronas con BCMA-low. Diferente del ICANS agudo.'},
+{t:'Reset inmunológico',d:'Concepto clave CAR-T en autoinmunidad',f:'Depleción células B autorreactivas → 6 meses sin B → repoblación desde HSC con repertorio limpio. Müller/Schett Erlangen: remisión sostenida sin inmunosupresores crónicos.'},
+{t:'Tpex',d:'Progenitor exhausto (TCF1+/PD-1int/TOX+)',f:'Capacidad proliferativa residual. Responde a anti-PD-1. 4-1BB preserva mayor proporción Tpex que CD28. KO de PD-1 recupera función.'},
+{t:'ITH',d:'Índice de Toxicidad Hematopoyética (LMA)',f:'Cuantifica riesgo aplasia medular. CLL-1: ITH 42. CD33: ITH 82. TIM-3: ITH 28. ITH >70 → aplasia casi inevitable sin TCMH.'},
+{t:'EGFRvIII',d:'Variante EGFR específica de tumor (GBM)',f:'Deleción exones 2–7. Solo en células tumorales. GBM: 35–40% casos. Ventaja: especificidad. Problema: heterogeneidad intratumoral → pérdida post-tratamiento.'},
+{t:'DARPin',d:'Designed Ankyrin Repeat Protein',f:'~10 kDa. Sintético. Sin Fc. Sin cadenas Ig. Kd pM–nM. Alta estabilidad. Investigación en CARs para HER2, EGFR, CD19.'},
+{t:'Lentiviral vector',d:'Estándar de manufactura CAR-T',f:'Integración semialeatoria en cromatina activa. ~8 kb capacidad. Base de Kymriah, Yescarta, Breyanzi. 20+ años de seguridad.'},
+{t:'PiggyBac',d:'Transposón para CARs grandes',f:'Inserción en sitios TTAA. Sin límite de tamaño → ideal CARs bivalentes + payload + switch suicida. Sin virus (electroporación).'},
+{t:'GPRC5D',d:'Antígeno emergente MM (sin shedding)',f:'GPCR huérfano. Expresado en MM y folículos pilosos. Sin shedding documentado. Activo post-escape BCMA. Toxicidad: dishidrosis, onicolisis. Otecicel.'},
+{t:'GvHD',d:'Graft vs Host Disease',f:'En CAR-T autólogo: no existe. En CAR-T alogénico: células T donante atacan tejidos del receptor. CAR-NK: mínimo riesgo (sin TCR αβ alorreactivo).'},
+{t:'Tcm',d:'Célula T memoria central',f:'CD45RO+/CCR7+/CD62L+/CD95+. Alta proliferación, larga vida. 4-1BB favorece este fenotipo. Correlaciona con mayor persistencia CAR-T y mejor DOR.'},
+{t:'Tscm',d:'Célula T stem-like memoria',f:'CD45RA+/CCR7+/CD62L+/CD95+/CD122+. Más primitivo que Tcm. Alta autorrenovación. 4-1BB genera mayor Tscm que CD28.'},
+{t:'ADAM10/TACE',d:'Metaloproteasas del BCMA shedding',f:'ADAM10 y ADAM17 (TACE) clivean el ectodominio de BCMA en región juxtamembrana → sBCMA soluble ~14kDa. Estrategias: inhibidor TACE, scFv ultra-alta afinidad, o cambiar a GPRC5D/FcRH5.'},
+{t:'MHC-I',d:'Complejo Mayor Histocompatibilidad I',f:'HLA-A/B/C. Presenta péptidos intracelulares a CD8+. Los CARs NO requieren MHC-I (ventaja fundamental sobre TCR). Permite targeting de tumores con MHC-I perdido.'},
+{t:'Sinapsis inmunológica',d:'Contacto organizado CAR-T con célula tumoral',f:'IS formada al reconocer el antígeno: cSMAC (CAR/TCR), pSMAC (LFA-1/ICAM-1). Reorganización actina y MTOC → polarización gránulos líticos → liberación Perforina + Granzyme B.'},
+{t:'Fratricide',d:'Muerte de CAR-T entre sí',f:'Ocurre si el antígeno diana se expresa también en células T. Riesgo en CAR anti-CD3, anti-CD7. En CARs anti-CD19/CD22/BCMA: bajo riesgo.'},
+{t:'BSA',d:'Body Surface Area (superficie corporal)',f:'Fórmula Mosteller: √(kg × cm / 3600). Usada para dosis de fludarabina y bendamustina en linfodepleción.'},
+{t:'ICER',d:'Incremental Cost-Effectiveness Ratio',f:'Costo incremental por QALY ganado vs alternativa. <$50k/QALY: muy costo-efectivo. $50k–$150k: costo-efectivo en oncología (USA). >$150k: evaluación individualizada.'}
+];
+
+// ════════════════════════════════════════
+// FUNCIONES CORE
+// ════════════════════════════════════════
+function compScores(){
+  const pd=PD[S.pathology]||PD.ball;
+  let e=60,p=60,x=30,t=30;
+  if(S.strat==='biv'){e+=18;t+=8;p+=5;}
+  if(S.strat==='cd22'){e+=4;p+=4;}
+  if(S.strat==='bcma'){e+=15;p+=8;}
+  if(S.strat==='gprc5d'){e+=12;p+=6;}
+  if(S.strat==='cll1'){e+=10;p+=5;}
+  if(['her2','gd2'].includes(S.strat))e+=5;
+  if(S.bindType==='vhh2'){e+=12;p+=8;}
+  if(S.bindType==='vhh1'){e+=5;p+=4;}
+  if(S.bindType==='fab'){e+=3;p+=2;}
+  if(S.costim==='41bb'){p+=22;x-=12;}
+  if(S.costim==='cd28'){e+=14;x+=22;t+=12;}
+  if(S.costim==='dual'){e+=22;x+=16;t+=20;p+=10;}
+  if(S.costim==='ox40'){p+=16;x-=6;}
+  if(S.costim==='icos')p+=13;
+  if(S.costim==='cd27'){p+=14;x-=4;}
+  if(S.hinge==='igg1')t+=10;
+  if(S.hinge==='cd28'){e+=5;x+=5;}
+  if(S.tm==='cd28'){e+=4;x+=8;}
+  if(S.safety==='none')t+=12; else t-=12;
+  if(S.signal==='dap12'){e-=10;p-=6;}
+  if(S.ko.pd1){e+=10;p+=8;x-=8;t+=5;}
+  if(S.ko.lag3){e+=7;x-=5;}
+  if(S.ko.tim3)e+=5;
+  if(S.ko.ctla4){e+=8;t+=8;}
+  if(S.cellType==='nk'){e+=5;t-=5;p-=10;}
+  if(S.cellType==='ipsc'){e+=3;t-=8;p-=15;}
+  S.armor.filter(a=>a!=='none').forEach(aid=>{
+    const pl=ARMORED_P.find(p=>p.id===aid);
+    if(pl){e+=pl.e;p+=pl.p;t+=pl.t;x+=pl.x;}
+  });
+  e-=(pd.immune||0)*0.15;
+  return {e:Math.min(98,Math.max(20,Math.round(e))),p:Math.min(98,Math.max(15,Math.round(p))),x:Math.min(98,Math.max(5,Math.round(x))),t:Math.min(98,Math.max(5,Math.round(t)))};
+}
+
+function updAll(){
+  const sc=compScores();
+  ['e','p','x','t'].forEach(k=>{
+    const s=document.getElementById('sb-'+k);if(s)s.textContent=sc[k]+'%';
+    const s2=document.getElementById('sc-'+k);if(s2)s2.textContent=sc[k]+'%';
+  });
+  const isArmored=S.armor.filter(a=>a!=='none').length>0;
+  const gen=S.costim==='dual'?3:isArmored?4:2;
+  const sg=document.getElementById('sb-gen');if(sg)sg.textContent='GEN '+gen;
+  const sn={cd19:'anti-CD19',cd22:'anti-CD22',biv:'Bivalente CD19/CD22',bcma:'anti-BCMA',gprc5d:'anti-GPRC5D',cll1:'CLL-1 (LMA)',her2:'HER2 (sólido)',gd2:'GD2 (sólido)'};
+  const co={'41bb':'4-1BB',cd28:'CD28',ox40:'OX40',icos:'ICOS',dual:'Gen3',cd27:'CD27'};
+  const bt={scfv:'scFv',vhh2:'VHH×2',vhh1:'VHH',fab:'Fab',darpin:'DARPin'};
+  const ss=document.getElementById('sb-strat');if(ss)ss.textContent=sn[S.strat]||S.strat;
+  const sd=document.getElementById('sb-det');
+  if(sd)sd.innerHTML=`${bt[S.bindType]||S.bindType} · ${co[S.costim]||S.costim} · ${S.hinge.toUpperCase()}-hinge<br>${PD[S.pathology].label}<br>KOs: ${Object.entries(S.ko).filter(([,v])=>v).map(([k])=>k.toUpperCase()).join('+')||'ninguno'}`;
+  const gd=document.getElementById('gen-d');
+  if(gd)gd.textContent=`GEN ${gen} · ${bt[S.bindType]||S.bindType}(${sn[S.strat]||S.strat}) — ${S.hinge.toUpperCase()}-H — ${S.tm.toUpperCase()}-TM — ${co[S.costim]||S.costim} — CD3ζ${isArmored?' + ARMOR':''}`;
+  const gdet=document.getElementById('gen-det');
+  if(gdet)gdet.textContent=gen===4?'Generación 4 (Armored/TRUCK): payload activado por NFAT. Modifica el TME.':gen===3?'Generación 3: dos coestimulatorios. Riesgo CRS aumentado.':'Generación 2: estándar clínico. Base de los 5 CARs aprobados FDA/EMA.';
+  const is4bb=['41bb','ox40','cd27'].includes(S.costim);
+  const cytCD28=['cd28','dual'].includes(S.costim);
+  const bars=[{n:'Citotoxicidad',v:sc.e,c:'#38a4ff'},{n:'Persistencia',v:sc.p,c:'#c084fc'},{n:'Expansión clonal',v:Math.min(95,sc.e+(cytCD28?8:0)),c:'#22d3ee'},{n:'Memoria Tcm/Tscm',v:is4bb?75:cytCD28?32:50,c:'#2ed87a'},{n:'Señal tónica basal',v:S.hinge==='cd28'||S.tm==='cd28'?48:18,c:'#fbbf24'},{n:'Fratricide',v:S.strat==='biv'?28:12,c:'#f87171'}];
+  const bf=document.getElementById('bar-func');
+  if(bf)bf.innerHTML=bars.map(b=>`<div class="br"><div class="bn">${b.n}</div><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><div class="bv">${b.v}%</div></div>`).join('');
+  const cyts=[{n:'IFN-γ',v:cytCD28?88:65,c:'#f87171'},{n:'IL-2',v:cytCD28?78:55,c:'#fb923c'},{n:'TNF-α',v:S.costim==='dual'?82:58,c:'#c084fc'},{n:'IL-6 (CRS)',v:S.strat==='biv'?52:cytCD28?55:32,c:'#fbbf24'},{n:'Granzyme B',v:sc.e,c:'#38a4ff'},{n:'Perforina',v:sc.e-5,c:'#22d3ee'}];
+  const bc=document.getElementById('bar-cyto');
+  if(bc)bc.innerHTML=cyts.map(b=>`<div class="br"><div class="bn">${b.n}</div><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><div class="bv">${b.v}%</div></div>`).join('');
+  const interp=document.getElementById('interp');
+  if(interp)interp.innerHTML=`CAR-T <b>${sn[S.strat]||S.strat}</b> · ${bt[S.bindType]||S.bindType} · ${co[S.costim]||S.costim} · ${PD[S.pathology].label}. Eficacia: <b>${sc.e}%</b> · Persistencia: <b>${sc.p}%</b> · Exhaustion: <b>${sc.x}%</b>. ${is4bb?'4-1BB → OXPHOS → Tcm/Tscm → persistencia prolongada.':cytCD28?'CD28 → glucólisis → Teff → expansión rápida, mayor exhaustion.':''} ${S.strat==='biv'?'Bivalente: P(escape dual)=P(CD19)×P(CD22).':S.strat==='bcma'?'BCMA: shedding activo. VHH bivalente (Kd 0.1nM) superior al scFv (10nM).':''} ${isArmored?'Armored payload activo: modifica el TME in situ.':''}`;
+  const refs=document.getElementById('refs');
+  if(refs)refs.innerHTML=['Maude NEJM 2018','Neelapu NEJM 2017','Schultz Nat Med 2019','Munshi NEJM 2021','Müller Cell 2021'].map(r=>`<span style="display:inline-block;font-size:9px;padding:2px 6px;border-radius:3px;background:var(--bg4);border:1px solid var(--b2);color:var(--t3);margin:2px">${r}</span>`).join('');
+  const warns=[];
+  if(S.costim==='dual')warns.push('Gen3: riesgo CRS G3-4 aumentado.');
+  if(S.hinge==='igg1')warns.push('IgG1 Fc activo → activación NK inespecífica.');
+  if(S.safety==='none')warns.push('Sin switch suicida: sin opción eliminación ante toxicidad.');
+  if(S.armor.includes('il12'))warns.push('IL-12 armored: alta toxicidad sistémica potencial.');
+  if(S.ko.ctla4&&S.ko.pd1)warns.push('KO dual PD-1+CTLA-4: alto riesgo autoinmune (irAE G3-4 en 40–60%).');
+  const wEl=document.getElementById('score-warn');
+  if(wEl){wEl.style.display=warns.length?'block':'none';wEl.textContent=warns.join(' | ');}
+  updViz();updAISugg();
+}
+
+function updViz(){
+  const svg=document.getElementById('car-svg');if(!svg)return;
+  const COL={cd19:'#38a4ff',cd22:'#2ed87a',biv:'#c084fc',bcma:'#fbbf24',gprc5d:'#f472b6',cll1:'#22d3ee',her2:'#fb923c',gd2:'#f87171',hinge:{cd8:'#fbbf24',igg1:'#f87171',cd28:'#fb923c',none:'#6b7280'},tm:{cd8:'#6b7280',cd28:'#9ca3af',cd3z:'#475569'},costim:{'41bb':'#c084fc',cd28:'#fb923c',ox40:'#f472b6',icos:'#22d3ee',dual:'#7c3aed',cd27:'#b45309'},signal:{cd3z:'#f87171',dap12:'#fca5a5'}};
+  const sc=COL[S.strat]||'#38a4ff',hc=COL.hinge[S.hinge]||'#fbbf24',tmc=COL.tm[S.tm]||'#6b7280',coc=COL.costim[S.costim]||'#c084fc',sigc=COL.signal[S.signal]||'#f87171';
+  const cx=340,memY=240,bg3='#0f2038',b1='#162c45';
+  let p=[];
+  p.push(`<rect x="60" y="${memY}" width="560" height="24" rx="3" fill="${bg3}" stroke="${b1}" stroke-width="1"/>`);
+  p.push(`<text x="624" y="${memY+16}" font-size="9" fill="#385870" text-anchor="start" font-family="monospace">MEMBRANA</text>`);
+  p.push(`<text x="62" y="${memY-7}" font-size="9" fill="#385870" font-family="monospace">EXTRACELULAR ↑</text>`);
+  p.push(`<text x="62" y="${memY+44}" font-size="9" fill="#385870" font-family="monospace">↓ INTRACELULAR</text>`);
+  const btL={scfv:'scFv',vhh2:'VHH×2',vhh1:'VHH',fab:'Fab',darpin:'DARPin'}[S.bindType]||'scFv';
+  if(S.strat==='biv'||S.bindType==='vhh2'){
+    const l1=S.strat==='biv'?'scFv CD19':'VHH-1';const l2=S.strat==='biv'?'scFv CD22':'VHH-2';
+    p.push(`<rect x="${cx-148}" y="24" width="108" height="52" rx="7" fill="${sc}" fill-opacity=".1" stroke="${sc}" stroke-width="1.2"/>`);
+    p.push(`<text x="${cx-94}" y="46" text-anchor="middle" font-size="10" fill="${sc}" font-weight="700" font-family="monospace">${l1}</text>`);
+    p.push(`<text x="${cx-94}" y="62" text-anchor="middle" font-size="8" fill="${sc}" opacity=".7" font-family="monospace">${S.strat==='biv'?'FMC63':'Ep.1 ~0.1nM'}</text>`);
+    p.push(`<rect x="${cx+40}" y="24" width="108" height="52" rx="7" fill="${sc}" fill-opacity=".1" stroke="${sc}" stroke-width="1.2"/>`);
+    p.push(`<text x="${cx+94}" y="46" text-anchor="middle" font-size="10" fill="${sc}" font-weight="700" font-family="monospace">${l2}</text>`);
+    p.push(`<text x="${cx+94}" y="62" text-anchor="middle" font-size="8" fill="${sc}" opacity=".7" font-family="monospace">${S.strat==='biv'?'m971':'Ep.2 ~0.1nM'}</text>`);
+    p.push(`<line x1="${cx-40}" y1="50" x2="${cx+40}" y2="50" stroke="${sc}" stroke-width="1.5" stroke-dasharray="4 3"/>`);
+    p.push(`<text x="${cx}" y="45" text-anchor="middle" font-size="8" fill="${sc}" opacity=".7" font-family="monospace">G4S×3</text>`);
+    p.push(`<line x1="${cx-94}" y1="76" x2="${cx}" y2="108" stroke="${sc}" stroke-width="1" stroke-dasharray="3 2"/>`);
+    p.push(`<line x1="${cx+94}" y1="76" x2="${cx}" y2="108" stroke="${sc}" stroke-width="1" stroke-dasharray="3 2"/>`);
+    p.push(`<line x1="${cx}" y1="108" x2="${cx}" y2="128" stroke="${hc}" stroke-width="2"/>`);
+  } else {
+    p.push(`<rect x="${cx-68}" y="24" width="136" height="54" rx="7" fill="${sc}" fill-opacity=".1" stroke="${sc}" stroke-width="1.2"/>`);
+    p.push(`<text x="${cx}" y="47" text-anchor="middle" font-size="11" fill="${sc}" font-weight="700" font-family="monospace">${btL}</text>`);
+    p.push(`<text x="${cx}" y="65" text-anchor="middle" font-size="8" fill="${sc}" opacity=".7" font-family="monospace">${S.strat.toUpperCase()}</text>`);
+    p.push(`<line x1="${cx}" y1="78" x2="${cx}" y2="128" stroke="${hc}" stroke-width="2"/>`);
+  }
+  const hH={cd8:26,igg1:54,cd28:38,none:8}[S.hinge]||26;
+  p.push(`<rect x="${cx-48}" y="128" width="96" height="${hH}" rx="5" fill="${hc}" fill-opacity=".1" stroke="${hc}" stroke-width="1"/>`);
+  p.push(`<text x="${cx}" y="${128+hH/2+4}" text-anchor="middle" font-size="9" fill="${hc}" font-weight="700" font-family="monospace">${S.hinge==='none'?'—':S.hinge.toUpperCase()}</text>`);
+  const hB=128+hH;
+  p.push(`<line x1="${cx}" y1="${hB}" x2="${cx}" y2="${memY}" stroke="${tmc}" stroke-width="2.5"/>`);
+  p.push(`<rect x="${cx-50}" y="${memY}" width="100" height="24" rx="3" fill="${tmc}" fill-opacity=".25" stroke="${tmc}" stroke-width="1"/>`);
+  p.push(`<text x="${cx}" y="${memY+16}" text-anchor="middle" font-size="9" fill="${tmc}" font-weight="700" font-family="monospace">TM-${S.tm.toUpperCase()}</text>`);
+  let iy=memY+34;const cosH=S.costim==='dual'?50:34;
+  const cosL=S.costim==='41bb'?'4-1BB':S.costim==='dual'?'4-1BB+CD28':S.costim.toUpperCase();
+  p.push(`<rect x="${cx-68}" y="${iy}" width="136" height="${cosH}" rx="5" fill="${coc}" fill-opacity=".1" stroke="${coc}" stroke-width="1"/>`);
+  p.push(`<text x="${cx}" y="${iy+cosH/2+4}" text-anchor="middle" font-size="9" fill="${coc}" font-weight="700" font-family="monospace">${cosL}</text>`);
+  iy+=cosH+8;
+  p.push(`<rect x="${cx-68}" y="${iy}" width="136" height="36" rx="5" fill="${sigc}" fill-opacity=".1" stroke="${sigc}" stroke-width="1"/>`);
+  p.push(`<text x="${cx}" y="${iy+14}" text-anchor="middle" font-size="9" fill="${sigc}" font-weight="700" font-family="monospace">CD3ζ</text>`);
+  p.push(`<text x="${cx}" y="${iy+27}" text-anchor="middle" font-size="8" fill="${sigc}" opacity=".7" font-family="monospace">3 ITAMs</text>`);
+  iy+=44;
+  if(S.safety!=='none'){
+    const sl={ikd:'iCasp9',cd20t:'CD20t',egfrt:'EGFRt'}[S.safety];
+    p.push(`<rect x="${cx+90}" y="${memY-22}" width="65" height="22" rx="3" fill="#22d3ee" fill-opacity=".1" stroke="#22d3ee" stroke-width="1"/>`);
+    p.push(`<text x="${cx+122}" y="${memY-7}" text-anchor="middle" font-size="9" fill="#22d3ee" font-weight="700" font-family="monospace">${sl}</text>`);
+    p.push(`<line x1="${cx+90}" y1="${memY-11}" x2="${cx+50}" y2="${memY-11}" stroke="#22d3ee" stroke-width=".8" stroke-dasharray="3 2"/>`);
+  }
+  S.armor.filter(a=>a!=='none').forEach((aid,ai)=>{
+    const pc={il15:'#2ed87a',il21:'#38a4ff',il12:'#c084fc',apdl1:'#fbbf24'}[aid]||'#2ed87a';
+    const px=cx-160,py=memY+34+ai*28;
+    p.push(`<rect x="${px-50}" y="${py}" width="58" height="20" rx="3" fill="${pc}" fill-opacity=".1" stroke="${pc}" stroke-width="1"/>`);
+    p.push(`<text x="${px-21}" y="${py+13}" text-anchor="middle" font-size="8" fill="${pc}" font-weight="700" font-family="monospace">${aid.toUpperCase()}</text>`);
+  });
+  svg.setAttribute('viewBox',`0 0 680 ${Math.max(iy+30,420)}`);svg.innerHTML=p.join('');
+  const leg=document.getElementById('viz-leg');
+  if(leg)leg.innerHTML=[['Dom. unión',sc],['Bisagra',hc],['TM',tmc],['Coestim.',coc],['CD3ζ',sigc],['Seguridad','#22d3ee']].map(([n,c])=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--t2)"><span style="width:9px;height:9px;border-radius:2px;background:${c};opacity:.85;display:inline-block"></span>${n}</span>`).join('');
+}
+
+// ════════════════════════════════════════
+// SETTERS
+// ════════════════════════════════════════
+function pushH(action){
+  S.history.push({action,state:JSON.stringify({strat:S.strat,bindType:S.bindType,cellType:S.cellType,hinge:S.hinge,tm:S.tm,costim:S.costim,signal:S.signal,safety:S.safety,vector:S.vector,ko:{...S.ko},armor:[...S.armor]})});
+  if(S.history.length>30)S.history.shift();
+}
+function undoLast(){
+  if(!S.history.length)return;
+  const last=S.history.pop();
+  Object.assign(S,JSON.parse(last.state));
+  fullRefresh();
+}
+function fullRefresh(){
+  const idMap={hinge:'h',tm:'tm',costim:'co',signal:'sig'};
+  Object.entries(idMap).forEach(([key,pfx])=>{
+    document.querySelectorAll(`[id^="${pfx}-"]`).forEach(o=>o.classList.remove('sel'));
+    const el=document.getElementById(`${pfx}-${S[key]}`);if(el)el.classList.add('sel');
+  });
+  ['none','ikd','cd20t','egfrt'].forEach(v=>{const el=document.getElementById('s-'+v);if(el)el.classList.remove('sel');});
+  const se=document.getElementById('s-'+S.safety);if(se)se.classList.add('sel');
+  ['lv','rv','aav','pb','mrna'].forEach(v=>{const el=document.getElementById('v-'+v);if(el)el.classList.remove('sel');});
+  const vEl=document.getElementById('v-'+S.vector);if(vEl)vEl.classList.add('sel');
+  ['scfv','vhh2','vhh1','fab','darpin'].forEach(v=>{const el=document.getElementById('bt-'+v);if(el)el.classList.remove('sel');});
+  const btEl=document.getElementById('bt-'+S.bindType);if(btEl)btEl.classList.add('sel');
+  ['t','nk','ipsc'].forEach(v=>{const el=document.getElementById('cel-'+v);if(el)el.classList.remove('sel');});
+  const ceEl=document.getElementById('cel-'+S.cellType);if(ceEl)ceEl.classList.add('sel');
+  const si=document.getElementById('strat-info');if(si)si.textContent=STRAT_I[S.strat]||'';
+  const bi=document.getElementById('bt-info');if(bi)bi.textContent=BT_I[S.bindType]||'';
+  const ci=document.getElementById('costim-info');if(ci)ci.textContent=CO_I[S.costim]||'';
+  const vi=document.getElementById('vec-info');if(vi)vi.textContent=VEC_I[S.vector]||'';
+  renderKO();renderArmorMini();updAll();
+}
+function setPath(path,el){
+  S.pathology=path;
+  document.querySelectorAll('.pp').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  const ann=document.getElementById('path-ann');if(ann)ann.textContent=PD[path].info;
+  updAll();
+}
+function setMod(el){
+  document.querySelectorAll('.mb').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+function setCell(ct,el){
+  pushH('Célula→'+ct);S.cellType=ct;
+  document.querySelectorAll('[id^="cel-"]').forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');
+  const info={t:'Linfocito T citotóxico autólogo. Señalización TCR/CAR via CD3ζ. Gold standard clínico.',nk:'Célula NK alogénica. Sin TCR → sin GvHD. Citotoxicidad natural. Off-the-shelf potencial.',ipsc:'iPSC-NK derivadas de células madre pluripotentes inducidas. Off-the-shelf masivo. Escalable.'};
+  const cel=document.getElementById('cel-info');if(cel)cel.textContent=info[ct]||'';
+  updAll();
+}
+function setStrat(s,el){
+  pushH('Estrategia→'+s);S.strat=s;
+  document.querySelectorAll('#strat-opts .opt').forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');
+  const si=document.getElementById('strat-info');if(si)si.textContent=STRAT_I[s]||'';
+  updAll();
+}
+function setBT(bt,el){
+  pushH('Dominio→'+bt);S.bindType=bt;
+  document.querySelectorAll('[id^="bt-"]').forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');
+  const bi=document.getElementById('bt-info');if(bi)bi.textContent=BT_I[bt]||'';
+  updAll();
+}
+function selOpt(type,val,el){
+  pushH(type+'→'+val);S[type]=val;
+  const pfx={hinge:'h',tm:'tm',costim:'co',signal:'sig'}[type];
+  if(pfx){document.querySelectorAll(`[id^="${pfx}-"]`).forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');}
+  if(type==='costim'){const ci=document.getElementById('costim-info');if(ci)ci.textContent=CO_I[val]||'';}
+  updAll();
+}
+function selSafe(val,el){
+  pushH('Safety→'+val);S.safety=val;
+  document.querySelectorAll('[id^="s-"]').forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');
+  updAll();
+}
+function selVec(v,el){
+  pushH('Vector→'+v);S.vector=v;
+  document.querySelectorAll('[id^="v-"]').forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');
+  const vi=document.getElementById('vec-info');if(vi)vi.textContent=VEC_I[v]||'';
+  updAll();
+}
+function renderKO(){
+  const kp=document.getElementById('ko-panel');if(!kp)return;
+  kp.innerHTML=KO_DATA.map(k=>`<div class="ko-item${S.ko[k.id]?' on':''}" id="ko-item-${k.id}">
+    <div class="tog${S.ko[k.id]?' on':''}" onclick="toggleKO('${k.id}')"><div class="tog-th"></div></div>
+    <div style="flex:1">
+      <div style="font-size:10px;font-weight:700;color:${S.ko[k.id]?'var(--green2)':'var(--t1)'}">${k.n} <span style="font-size:8px;color:var(--t3)">(${k.gene})</span></div>
+      <div style="font-size:9px;color:var(--t3);line-height:1.4">${k.mech} · <span style="color:var(--amber2)">${k.risk}</span></div>
+    </div>
+  </div>`).join('');
+}
+function toggleKO(id){
+  pushH('KO:'+id);S.ko[id]=!S.ko[id];renderKO();updAll();
+}
+function renderArmorMini(){
+  const am=document.getElementById('armor-mini');if(!am)return;
+  const active=S.armor.filter(a=>a!=='none');
+  am.innerHTML=`<div style="font-size:9px;color:var(--t3);margin-bottom:3px">Payloads activos:</div>
+  <div style="font-size:10px;color:${active.length?'var(--green2)':'var(--t3)'}">${active.map(a=>ARMORED_P.find(p=>p.id===a)?.n).join(', ')||'Ninguno (Gen2/Gen3 estándar)'}</div>`;
+}
+function resetDesign(){
+  S.strat='cd19';S.bindType='scfv';S.cellType='t';S.hinge='cd8';S.tm='cd8';S.costim='41bb';S.signal='cd3z';S.safety='ikd';S.vector='lv';
+  S.ko={pd1:false,lag3:false,tim3:false,ctla4:false};S.armor=[];S.history=[];
+  fullRefresh();
+}
+function sw(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const btn=document.querySelector(`[onclick="sw('${id}')"]`);if(btn)btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const pn=document.getElementById('p-'+id);if(pn)pn.classList.add('active');
+  if(id==='pkpd')setTimeout(updPKPD,50);
+  if(id==='exh')setTimeout(updExhaustion,50);
+  if(id==='tme')setTimeout(updTME,50);
+  if(id==='armored')setTimeout(renderArmoredPanel,50);
+  if(id==='escape')setTimeout(updEscape,50);
+  if(id==='mm'){setTimeout(()=>{initMM();updMMShed();updMMPred();},50);}
+  if(id==='aml')setTimeout(initAML,50);
+  if(id==='solid')setTimeout(initSolid,50);
+  if(id==='auto')setTimeout(initAuto,50);
+  if(id==='dose')setTimeout(updDose,50);
+  if(id==='mfg')setTimeout(updMfg,50);
+  if(id==='crs')setTimeout(updCRS,50);
+  if(id==='cost')setTimeout(updCost,50);
+  if(id==='nct')filterNCT();
+  if(id==='quiz')renderQuiz();
+  if(id==='cmap')setTimeout(initCmap,80);
+  if(id==='glos')filterGlos();
+  if(id==='export')genReport();
+}
+function saveDesign(){
+  const sc=compScores();
+  const sn={cd19:'anti-CD19',cd22:'anti-CD22',biv:'Bivalente CD19/CD22',bcma:'anti-BCMA',gprc5d:'anti-GPRC5D',cll1:'CLL-1 (LMA)',her2:'HER2',gd2:'GD2'};
+  const design={id:Date.now(),name:`${sn[S.strat]} · ${S.bindType.toUpperCase()} · ${S.costim.toUpperCase()}`,strat:S.strat,bindType:S.bindType,costim:S.costim,scores:sc,pathology:S.pathology,ko:Object.entries(S.ko).filter(([,v])=>v).map(([k])=>k).join('+'),armor:S.armor.filter(a=>a!=='none').join('+')};
+  S.saved.push(design);
+  const sl=document.getElementById('saved-list');
+  if(sl)sl.innerHTML=`<div class="al al-g">${S.saved.length} diseño(s) guardado(s). Ir a "COMPARAR" para ver la tabla.</div>`;
+  alert(`Diseño guardado: ${design.name} | Eficacia: ${sc.e}% | Persistencia: ${sc.p}%`);
+}
+function exportJSON(){
+  const sc=compScores();
+  const data={version:'v8.0',timestamp:new Date().toISOString(),design:{strat:S.strat,bindType:S.bindType,cellType:S.cellType,hinge:S.hinge,tm:S.tm,costim:S.costim,signal:S.signal,safety:S.safety,vector:S.vector,pathology:S.pathology,ko:S.ko,armor:S.armor},scores:sc,saved:S.saved};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cart_design_v8.json';a.click();
+}
+
+// ════════════════════════════════════════
+// PK/PD ODEs
+// ════════════════════════════════════════
+function updPKPD(){
+  const rt=+document.getElementById('pk-rt').value/100,K=+document.getElementById('pk-K').value,kct=+document.getElementById('pk-kct').value/100,pc=+document.getElementById('pk-pc').value/100,dc=+document.getElementById('pk-dc').value/100,exh=+document.getElementById('pk-exh').value/1000;
+  document.getElementById('v-rt').textContent=rt.toFixed(2);document.getElementById('v-K').textContent=K;document.getElementById('v-kct').textContent=kct.toFixed(2);document.getElementById('v-pc').textContent=pc.toFixed(2);document.getElementById('v-dc').textContent=dc.toFixed(2);document.getElementById('v-exh').textContent=exh.toFixed(3);
+  const sc=compScores(),kctAdj=kct*(1+sc.e/200);
+  let T=K*0.8,C=10,dt=0.5;const Ts=[],Cs=[],days=[];
+  for(let d=0;d<=120;d+=dt){Ts.push(T);Cs.push(C);days.push(d);
+    const dT=rt*T*(1-T/K)-kctAdj*C*T,dC=pc*C*T/(T+0.5)-dc*C-exh*C*C;
+    T=Math.max(0,T+dT*dt);C=Math.max(0,C+dC*dt);}
+  const cv=document.getElementById('pkpd-cv');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.offsetWidth||600,H=220;cv.width=W;cv.height=H;
+  ctx.fillStyle='#0a1828';ctx.fillRect(0,0,W,H);
+  const pad={l:38,r:12,t:14,b:26},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  const maxT=K,maxC=Math.max(...Cs)||1,step=Math.max(1,Math.floor(days.length/80));
+  [[Ts,maxT,'#f87171','Tumor (T)'],[Cs,maxC,'#38a4ff','CAR-T (C)']].forEach(([data,mx,c])=>{
+    ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=2;
+    data.filter((_,i)=>i%step===0).forEach((v,i)=>{const x=pad.l+pw*(i*step)/days.length,y=pad.t+ph*(1-v/mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+    ctx.stroke();});
+  for(let d=0;d<=120;d+=20){ctx.fillStyle='#385870';ctx.font='9px monospace';ctx.textAlign='center';ctx.fillText('D'+d,pad.l+pw*d/120,H-5);}
+  const leg=document.getElementById('pkpd-leg');
+  if(leg)leg.innerHTML=['#f87171','#38a4ff'].map((c,i)=>`<span style="display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--t2)"><span style="width:14px;height:2px;background:${c};display:inline-block"></span>${['Tumor (T)','CAR-T (C)'][i]}</span>`).join('');
+  const fT=Ts[Ts.length-1],fC=Cs[Cs.length-1],peakC=Math.max(...Cs),peakDay=Cs.indexOf(peakC)*dt;
+  const ss=document.getElementById('pkpd-ss');
+  if(ss)ss.innerHTML=`Tumor D120: ${Math.round(fT)} cells (${Math.round(fT/K*100)}% de K)<br>CAR-T D120: ${Math.round(fC)} cells<br>Pico CAR-T: D${Math.round(peakDay)} (${Math.round(peakC)} cells)<br><br>${fT<K*0.05?'<span style="color:var(--green2)">RC estimada</span>':fT<K*0.3?'<span style="color:var(--amber2)">RP estimada</span>':'<span style="color:var(--red2)">Progresión estimada</span>'}`;
+  const pi=document.getElementById('pkpd-interp');
+  if(pi)pi.innerHTML=`dT/dt=${rt}·T·(1–T/${K}) – ${kctAdj.toFixed(3)}·C·T | dC/dt=${pc}·C·T/(T+0.5) – ${dc}·C – ${exh.toFixed(4)}·C²<br>${fT<K*0.05?'CAR-T elimina el tumor con éxito. Coherente con RC en ELIANA/ZUMA-1.':'Carga tumoral persiste. Aumentar k_CT o p_C, reducir exhaustion.'}`;
+}
+
+// ════════════════════════════════════════
+// EXHAUSTION
+// ════════════════════════════════════════
+function updExhaustion(){
+  const sc=compScores(),is4bb=['41bb','ox40','cd27'].includes(S.costim),hasPD1=S.ko.pd1;
+  const phases=[{n:'Tnaive',col:'#38a4ff',m:'CD45RA+/CCR7+/CD62L+'},{n:'Tscm',col:'#2ed87a',m:'CD45RA+/CCR7+/CD95+'},{n:'Tcm',col:'#22d3ee',m:'CD45RO+/CCR7+/CD62L+'},{n:'Teff',col:'#fbbf24',m:'CD45RO+/CCR7−/CD62L−'},{n:'Tpex',col:'#c084fc',m:'TCF1+/PD-1int/TOX+'},{n:'Tex terminal',col:'#f87171',m:'TCF1−/PD-1hi/TOX+'}];
+  const ep=document.getElementById('exh-path');
+  if(ep)ep.innerHTML=phases.map((ph,i)=>`${i>0?'<span style="color:var(--t3);font-size:14px">→</span>':''}<div style="padding:3px 8px;border-radius:4px;border:1px solid ${ph.col};color:${ph.col};background:${ph.col}18;font-size:9px;font-weight:700;text-align:center">${ph.n}</div>`).join('');
+  const cv=document.getElementById('exh-cv');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.offsetWidth||600,H=190;cv.width=W;cv.height=H;
+  ctx.fillStyle='#0a1828';ctx.fillRect(0,0,W,H);
+  const c1=is4bb?0.18:0.32,c2=hasPD1?c1*0.5:c1;
+  const curves=[{data:Array.from({length:91},(_,d)=>Math.min(100,c1*d**0.7)),c:'#fbbf24',lbl:'PD-1 expression'},{data:Array.from({length:91},(_,d)=>Math.min(100,c1*0.6*d**0.7)),c:'#f87171',lbl:'TIM-3 expression'},{data:Array.from({length:91},(_,d)=>Math.max(0,80-c1*0.9*d**0.7)),c:'#2ed87a',lbl:'TCF1 (progenitor)'},{data:Array.from({length:91},(_,d)=>Math.max(0,90-c1*1.1*d**0.7)),c:'#38a4ff',lbl:'Citotoxicidad'}];
+  if(hasPD1)curves.push({data:Array.from({length:91},(_,d)=>Math.min(100,c2*d**0.7)),c:'#c084fc',lbl:'PD-1 con KO',dash:true});
+  const pad={l:35,r:10,t:10,b:26},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  curves.forEach(c=>{ctx.beginPath();ctx.strokeStyle=c.c;ctx.lineWidth=1.8;if(c.dash)ctx.setLineDash([5,4]);else ctx.setLineDash([]);c.data.forEach((v,i)=>{const x=pad.l+pw*i/90,y=pad.t+ph*(1-v/100);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();ctx.setLineDash([]);});
+  for(let d=0;d<=90;d+=15){ctx.fillStyle='#385870';ctx.font='9px monospace';ctx.textAlign='center';ctx.fillText('D'+d,pad.l+pw*d/90,H-5);}
+  const em=document.getElementById('exh-markers');
+  if(em)em.innerHTML=phases.map(ph=>`<div style="display:flex;align-items:flex-start;gap:6px;margin-bottom:5px"><div style="width:8px;height:8px;border-radius:2px;background:${ph.col};flex-shrink:0;margin-top:2px"></div><div><div style="font-size:10px;font-weight:700;color:${ph.col}">${ph.n}</div><div style="font-size:9px;color:var(--t3)">${ph.m}</div></div></div>`).join('');
+  const ei=document.getElementById('exh-impact');
+  if(ei)ei.innerHTML=`Riesgo exhaustion: <b>${sc.x}%</b>. ${is4bb?'4-1BB → OXPHOS → mayor Tpex (TCF1+) → responde a anti-PD-1.':'CD28 → glucólisis → mayor riesgo de agotamiento energético.'} ${hasPD1?'PD-1 KO: bloquea señal inhibitoria → mayor TCF1+ residual.':''}`;
+  const es=document.getElementById('exh-strat');
+  if(es)es.innerHTML=`<b style="color:var(--t1)">1. Coestimulatorio:</b> 4-1BB > CD28. OXPHOS más eficiente en exposición crónica.<br><b style="color:var(--t1)">2. KOs CRISPR:</b> PD-1 KO + LAG-3 KO (sinergia). Atención: autoinmunidad con KO dual.<br><b style="color:var(--t1)">3. Armored IL-15/IL-21:</b> Sostienen proliferación. Retrasan agotamiento metabólico.<br><b style="color:var(--t1)">4. Manufactura corta (<10d):</b> Preserva fenotipo Tscm/Tcm. Mayor TCF1+.<br><b style="color:var(--t1)">5. Protocolo "rest":</b> Pausas en expansión ex vivo → recuperar fenotipo stem.`;
+}
+
+// ════════════════════════════════════════
+// TME
+// ════════════════════════════════════════
+function updTME(){
+  const treg=+document.getElementById('tme-treg').value,mdsc=+document.getElementById('tme-mdsc').value,tam=+document.getElementById('tme-tam').value,pdl1=+document.getElementById('tme-pdl1').value,tgfb=+document.getElementById('tme-tgfb').value;
+  document.getElementById('v-treg').textContent=treg+'%';document.getElementById('v-mdsc').textContent=mdsc+'%';document.getElementById('v-tam').textContent=tam+'%';document.getElementById('v-pdl1').textContent=pdl1+'%';document.getElementById('v-tgfb').textContent=tgfb;
+  const cells=[{n:'Tregs',v:treg,c:'#f87171'},{n:'MDSCs',v:mdsc,c:'#fbbf24'},{n:'TAMs M2',v:tam,c:'#c084fc'},{n:'PD-L1+',v:pdl1,c:'#f472b6'},{n:'TGF-β',v:tgfb,c:'#fb923c'}];
+  const tc=document.getElementById('tme-cells');
+  if(tc)tc.innerHTML=cells.map(c=>`<div style="background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r2);padding:7px;text-align:center"><div style="font-size:17px;font-weight:700;color:${c.c}">${c.v}%</div><div style="font-size:9px;color:var(--t2)">${c.n}</div></div>`).join('');
+  const sc=compScores(),cartEff=Math.max(20,sc.e-Math.round((treg+mdsc+tam+pdl1+tgfb)/5*0.35));
+  const ti=document.getElementById('tme-impact');
+  if(ti)ti.innerHTML=[{n:'Eficacia con TME',v:cartEff,c:'#38a4ff'},{n:'Reducción Tregs',v:Math.round(treg*0.3),c:'#f87171'},{n:'Reducción MDSCs',v:Math.round(mdsc*0.2),c:'#fbbf24'},{n:'Reducción PD-L1',v:Math.round(pdl1*0.25),c:'#f472b6'}].map(b=>`<div class="br"><div class="bn">${b.n}</div><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><div class="bv">${b.v}%</div></div>`).join('');
+  const cv=document.getElementById('tme-cv');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.offsetWidth||600,H=190;cv.width=W;cv.height=H;
+  ctx.fillStyle='#0a1828';ctx.fillRect(0,0,W,H);
+  const axes=['Tregs','MDSCs','TAMs M2','PD-L1','TGF-β'],vals=[treg,mdsc,tam,pdl1,tgfb];
+  const cx2=W/2,cy2=H/2,R=Math.min(cx2,cy2)-35,N=5;
+  const gXY=(i,v)=>{const a=-Math.PI/2+i*(2*Math.PI/N);return[cx2+R*v/100*Math.cos(a),cy2+R*v/100*Math.sin(a)];};
+  for(let r=1;r<=4;r++){ctx.beginPath();for(let i=0;i<N;i++){const[x,y]=gXY(i,r*25);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.closePath();ctx.strokeStyle='#162c45';ctx.lineWidth=.5;ctx.stroke();}
+  for(let i=0;i<N;i++){const[x,y]=gXY(i,100);ctx.beginPath();ctx.moveTo(cx2,cy2);ctx.lineTo(x,y);ctx.strokeStyle='#1e3d65';ctx.lineWidth=.8;ctx.stroke();const[lx,ly]=gXY(i,115);ctx.fillStyle='#385870';ctx.font='9px monospace';ctx.textAlign='center';ctx.fillText(axes[i],lx,ly+3);}
+  ctx.beginPath();vals.forEach((v,i)=>{const[x,y]=gXY(i,v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.closePath();ctx.fillStyle='rgba(248,113,113,.15)';ctx.fill();ctx.strokeStyle='#f87171';ctx.lineWidth=2;ctx.stroke();
+  const tmi=document.getElementById('tme-interp');
+  if(tmi)tmi.innerHTML=`Eficacia neta estimada con TME: <b>${cartEff}%</b> (base: ${sc.e}%). Reducción neta: ${sc.e-cartEff}%. ${treg>60?'<span style="color:var(--amber2)">Tregs >60%: supresión directa T alta.</span>':''} ${pdl1>70?'<span style="color:var(--amber2)">PD-L1 >70%: KO de PD-1 o armored anti-PD-L1 recomendados.</span>':''} ${tam>60?'<span style="color:var(--amber2)">TAMs M2 altos → IL-10/TGF-β. Armored IL-12 puede repolarizar M2→M1.</span>':''}`;
+}
+
+// ════════════════════════════════════════
+// ARMORED
+// ════════════════════════════════════════
+function renderArmoredPanel(){
+  const po=document.getElementById('payload-opts');if(!po)return;
+  po.innerHTML=ARMORED_P.map(p=>`<div style="background:var(--bg3);border:1px solid ${S.armor.includes(p.id)?p.col:'var(--b1)'};border-radius:var(--r2);padding:9px;margin-bottom:6px;cursor:pointer;transition:all .2s" onclick="toggleArmor('${p.id}')">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+      <div style="width:8px;height:8px;border-radius:50%;background:${p.col};flex-shrink:0"></div>
+      <div style="font-size:10px;font-weight:700;color:${S.armor.includes(p.id)?p.col:'var(--t2)'}">${p.n}</div>
+      <div style="flex:1;text-align:right;font-size:9px;color:var(--t3)">${p.e>0?'+'+p.e+'% eficacia':p.e===0?'estándar':p.e+'% eficacia'}</div>
+    </div>
+    <div style="font-size:9px;color:var(--t3);line-height:1.4">${p.mech}</div>
+  </div>`).join('');
+  const sc=compScores();
+  const ae=document.getElementById('armor-effects');
+  if(ae)ae.innerHTML=[{n:'Eficacia total',v:sc.e,c:'#38a4ff'},{n:'Persistencia',v:sc.p,c:'#c084fc'},{n:'Toxicidad',v:sc.t,c:'#f87171'},{n:'Exhaustion',v:sc.x,c:'#fbbf24'}].map(b=>`<div class="br"><div class="bn">${b.n}</div><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><div class="bv">${b.v}%</div></div>`).join('');
+  const am=document.getElementById('armor-mech');
+  const active=S.armor.filter(a=>a!=='none').map(a=>ARMORED_P.find(p=>p.id===a));
+  if(am)am.innerHTML=active.length?active.map(p=>`<b style="color:${p.col}">${p.n}:</b> ${p.mech}`).join('<br><br>'):'Sin payload activo. Diseño Gen2/Gen3 estándar.';
+  const aa=document.getElementById('armor-arch');
+  if(aa)aa.innerHTML=active.length?`Arquitectura Gen4 (TRUCK): Transgén bajo promotor NFAT activado al señalizar el CAR. Al reconocer el antígeno, activa simultáneamente la cascada CD3ζ/coestimulatorio Y la producción del payload. Crea un microcircuito de refuerzo inmune local en el TME.`:'Sin payload activo. Seleccioná un payload arriba para activar el modo Gen4.';
+  renderArmorMini();
+}
+function toggleArmor(id){
+  if(id==='none')S.armor=[];
+  else{const idx=S.armor.indexOf(id);if(idx>=0)S.armor.splice(idx,1);else{S.armor=S.armor.filter(a=>a!=='none');S.armor.push(id);}}
+  renderArmoredPanel();updAll();
+}
+
+// ════════════════════════════════════════
+// ANTIGEN ESCAPE
+// ════════════════════════════════════════
+function updEscape(){
+  const bur=+document.getElementById('sl-bur').value,d19=+document.getElementById('sl-d19').value,d22=+document.getElementById('sl-d22').value,tme2=+document.getElementById('sl-tme2').value;
+  document.getElementById('v-bur').textContent=bur+'%';document.getElementById('v-d19').textContent=d19+'%';document.getElementById('v-d22').textContent=d22+'%';document.getElementById('v-tme2').textContent=tme2+'%';
+  const p19=Math.round(Math.min(90,(100-d19)/100*0.6+tme2/100*0.3+bur/100*0.1)*100);
+  const p22=Math.round(Math.min(90,(100-d22)/100*0.5+tme2/100*0.25+bur/100*0.1)*100);
+  const pDual=S.strat==='biv'?Math.round(p19*p22/100):Math.round(Math.min(90,(p19+p22)/2*0.8));
+  document.getElementById('esc-cd19').textContent=p19+'%';document.getElementById('esc-cd22').textContent=p22+'%';document.getElementById('esc-dual').textContent=pDual+'%';
+  const cv=document.getElementById('esc-cv');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.offsetWidth||600,H=190;cv.width=W;cv.height=H;
+  ctx.fillStyle='#0a1828';ctx.fillRect(0,0,W,H);
+  const adj=S.strat==='biv'?0.4:1.0,finalEsc=(p19+p22)/2*adj;
+  const tumor=d=>Math.max(0,bur*Math.exp(-d*(0.08+(S.strat==='biv'?0.03:0)))*(1+d*(finalEsc/100*0.02)));
+  const carT=d=>{if(d<14)return d*6;return 84*Math.exp(-(d-14)/(['41bb','ox40','cd27'].includes(S.costim)?26:12));};
+  const days=Array.from({length:91},(_,i)=>i);
+  const pad={l:35,r:10,t:10,b:24},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  [[tumor,'#f87171'],[carT,'#38a4ff']].forEach(([fn,c])=>{ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=2;days.forEach((d,i)=>{const x=pad.l+pw*d/90,y=pad.t+ph*(1-Math.min(100,fn(d))/100);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();});
+  for(let d=0;d<=90;d+=15){ctx.fillStyle='#385870';ctx.font='9px monospace';ctx.textAlign='center';ctx.fillText('D'+d,pad.l+pw*d/90,H-5);}
+  const ei=document.getElementById('esc-interp');
+  if(ei)ei.innerHTML=`P(escape CD19): ${p19}% · P(escape CD22): ${p22}% · P(escape dual): <b>${pDual}%</b><br>${S.strat==='biv'?`<span style="color:var(--green2)">Bivalente: escape requiere pérdida SIMULTÁNEA de CD19 Y CD22. P=${p19}%×${p22}%=${pDual}% (ventaja matemática).</span>`:`Con diseño mono-específico ${S.strat.toUpperCase()}: pérdida del antígeno = escape completo. Considerar estrategia bivalente.`}`;
+}
+
+// ════════════════════════════════════════
+// MM / VHH
+// ════════════════════════════════════════
+function initMM(){
+  const im=document.getElementById('idecell-m');
+  if(im)im.innerHTML=[{n:'Dominio unión',v:'scFv murino',c:'var(--blue2)'},{n:'Kd BCMA',v:'~10 nM',c:'var(--amber2)'},{n:'Epítopos',v:'1 epítopo',c:'var(--t2)'},{n:'Competencia vs sBCMA',v:'MODERADA (>400 ng/mL crítico)',c:'var(--amber2)'},{n:'ORR (KarMMa)',v:'73%',c:'var(--blue2)'},{n:'CR/sCR',v:'33%',c:'var(--t2)'},{n:'DOR mediana',v:'8.8 meses',c:'var(--amber2)'},{n:'CRS G3-4',v:'6%',c:'var(--t2)'},{n:'CAPA (neurotox tardía)',v:'<1%',c:'var(--green2)'}].map(r=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--b1);font-size:10px"><span style="color:var(--t3)">${r.n}</span><span style="color:${r.c};font-weight:700">${r.v}</span></div>`).join('');
+  const cm=document.getElementById('ciltacel-m');
+  if(cm)cm.innerHTML=[{n:'Dominio unión',v:'2× VHH llama tándem',c:'var(--purple2)'},{n:'Kd BCMA',v:'~0.1 nM (100× mayor)',c:'var(--green2)'},{n:'Epítopos',v:'2 epítopos BCMA distintos',c:'var(--purple2)'},{n:'Competencia vs sBCMA',v:'ALTA (cuasi-irreversible)',c:'var(--green2)'},{n:'ORR (CARTITUDE-1)',v:'98%',c:'var(--green2)'},{n:'CR/sCR',v:'78%',c:'var(--green2)'},{n:'DOR mediana',v:'34.9 meses (4× mayor)',c:'var(--green2)'},{n:'CRS G3-4',v:'4%',c:'var(--green2)'},{n:'CAPA (neurotox tardía)',v:'5% (vigilar D+30–100)',c:'var(--amber2)'}].map(r=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--b1);font-size:10px"><span style="color:var(--t3)">${r.n}</span><span style="color:${r.c};font-weight:700">${r.v}</span></div>`).join('');
+  const ag=document.getElementById('mm-ag-g');
+  if(ag)ag.innerHTML=Object.values(MM_AG).map(a=>`<div class="ag-card"><div style="font-size:11px;font-weight:700;color:${a.col};margin-bottom:3px">${a.n} ${a.shed?'<span class="inv">SHEDDING</span>':'<span class="apr">SIN SHED</span>'}</div><div class="br"><div class="bn" style="width:70px">Blastos MM</div><div class="bt"><div class="bf" style="width:${a.blast}%;background:${a.col}"></div></div><div class="bv">${a.blast}%</div></div><div class="br"><div class="bn" style="width:70px">Cel. normales</div><div class="bt"><div class="bf" style="width:${a.norm}%;background:${a.col}55"></div></div><div class="bv">${a.norm}%</div></div><div style="font-size:9px;color:var(--t3);margin-top:3px">ORR: scFv ${a.orr_s}% / VHH ${a.orr_v}% · DOR: ${a.dor_s}m / ${a.dor_v}m</div></div>`).join('');
+}
+
+function updMMShed(){
+  const sbcma=+document.getElementById('mm-sb').value;
+  document.getElementById('v-sb').textContent=sbcma;
+  const ideEff=Math.max(10,80-Math.min(65,sbcma/400*65)*0.8);
+  const ciltaEff=Math.max(60,98-Math.min(30,sbcma/2000*30));
+  const cv=document.getElementById('mm-shed-cv');if(!cv)return;
+  const ctx=cv.getContext('2d'),W=cv.offsetWidth||600,H=190;cv.width=W;cv.height=H;
+  ctx.fillStyle='#0a1828';ctx.fillRect(0,0,W,H);
+  const levels=Array.from({length:100},(_,i)=>i*20);
+  const pad={l:38,r:10,t:12,b:26},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  [[levels.map(l=>Math.max(10,80-Math.min(65,l/400*65)*0.8)),'#38a4ff','Ide-cel (scFv)'],[levels.map(l=>Math.max(60,98-Math.min(30,l/2000*30))),'#c084fc','Cilta-cel (VHH biv.)']].forEach(([data,c],di)=>{
+    ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=2.2;if(di===0)ctx.setLineDash([5,4]);else ctx.setLineDash([]);
+    data.forEach((v,i)=>{const x=pad.l+pw*i/99,y=pad.t+ph*(1-v/100);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+    ctx.stroke();ctx.setLineDash([]);});
+  const curX=pad.l+pw*(sbcma/2000);
+  ctx.beginPath();ctx.strokeStyle='#fbbf24';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.moveTo(curX,pad.t);ctx.lineTo(curX,pad.t+ph);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fbbf24';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText(sbcma+' ng/mL',curX,pad.t-2);
+  ctx.beginPath();ctx.arc(curX,pad.t+ph*(1-Math.round(ideEff)/100),5,0,Math.PI*2);ctx.fillStyle='#38a4ff';ctx.fill();
+  ctx.beginPath();ctx.arc(curX,pad.t+ph*(1-Math.round(ciltaEff)/100),5,0,Math.PI*2);ctx.fillStyle='#c084fc';ctx.fill();
+  for(let i=0;i<=4;i++){ctx.fillStyle='#385870';ctx.font='8px monospace';ctx.textAlign='right';ctx.fillText(i*25+'%',pad.l-2,pad.t+ph*(1-i/4)+3);}
+  for(let l=0;l<=2000;l+=500){ctx.fillStyle='#385870';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText(l,pad.l+pw*l/2000,H-5);}
+  const si=document.getElementById('mm-shed-i');
+  if(si)si.innerHTML=`sBCMA: ${sbcma} ng/mL ${sbcma>400?'<span style="color:var(--red2)">⚠ SOBRE umbral 400 ng/mL: factor de mal pronóstico para scFv</span>':'<span style="color:var(--green2)">Bajo umbral 400 ng/mL</span>'}.<br>Ide-cel ORR estimado: <b style="color:var(--blue2)">${Math.round(ideEff)}%</b> · Cilta-cel ORR estimado: <b style="color:var(--purple2)">${Math.round(ciltaEff)}%</b> · Ventaja VHH: <b style="color:var(--green2)">+${Math.round(ciltaEff-ideEff)}%</b><br>${sbcma>400?'Cilta-cel (VHH bivalente Kd 0.1nM) claramente preferido en este perfil.':'Ambos CARs candidatos. Cilta-cel superior en DOR incluso con sBCMA bajo.'}`;
+}
+
+function updMMPred(){
+  const dens=+document.getElementById('mmp-d').value,sb=+document.getElementById('mmp-sb').value,iss=+document.getElementById('mmp-iss').value,cyto=+document.getElementById('mmp-c').value,car=+document.getElementById('mmp-car').value;
+  document.getElementById('vp-d').textContent=dens+'%';document.getElementById('vp-sb').textContent=sb;document.getElementById('vp-iss').textContent=['','ISS I','ISS II','ISS III'][iss]||'';document.getElementById('vp-c').textContent=cyto?'Sí':'No';document.getElementById('vp-car').textContent=car?'Cilta-cel':'Ide-cel';
+  const baseORR=car?98:73,shedPen=car?Math.min(25,sb/400*8):Math.min(55,sb/400*45);
+  let orr=baseORR-shedPen-(cyto?15:0)+(dens-70)*0.25+(4-iss)*4;
+  let cr=orr*(car?0.7:0.45);
+  let dor=(car?34.9:8.8)*(1-cyto*0.3)*(sb>400&&!car?0.6:1);
+  orr=Math.min(99,Math.max(15,Math.round(orr)));cr=Math.min(82,Math.max(5,Math.round(cr)));dor=Math.round(Math.min(42,Math.max(3,dor)));
+  const res=document.getElementById('mmp-res');
+  if(res)res.innerHTML=`<div class="g3"><div style="background:var(--bg3);border-radius:var(--r);padding:7px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--blue2)">${orr}%</div><div style="font-size:9px;color:var(--t3)">ORR EST.</div></div><div style="background:var(--bg3);border-radius:var(--r);padding:7px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--green2)">${cr}%</div><div style="font-size:9px;color:var(--t3)">CR/sCR</div></div><div style="background:var(--bg3);border-radius:var(--r);padding:7px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--purple2)">${dor}m</div><div style="font-size:9px;color:var(--t3)">DOR MED.</div></div></div>`;
+  const mi=document.getElementById('mmp-i');
+  if(mi)mi.innerHTML=`<b>${car?'Cilta-cel (VHH bivalente)':'Ide-cel (scFv)'}</b>: ORR estimado <b>${orr}%</b>, CR/sCR <b>${cr}%</b>, DOR <b>${dor}m</b>. ${sb>400&&!car?'<span style="color:var(--red2)">⚠ sBCMA >400 ng/mL con scFv: impacto negativo significativo. Considerar cilta-cel.</span>':sb>400&&car?'<span style="color:var(--green2)">sBCMA >400 ng/mL mitigado por VHH bivalente (Kd 0.1nM).</span>':''} ${cyto?'<span style="color:var(--amber2)">Citogenética alto riesgo: menor DOR esperada.</span>':''} Ref: KarMMa-3 NEJM 2024, CARTITUDE-1 Lancet 2022.`;
+}
+
+// ════════════════════════════════════════
+// LMA
+// ════════════════════════════════════════
+function initAML(){
+  const ac=document.getElementById('aml-ag-c');
+  if(ac)ac.innerHTML=Object.values(AML_AG).map(a=>`<div class="ag-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span style="font-size:11px;font-weight:700;color:${a.col}">${a.n}</span><span style="font-size:9px;padding:2px 6px;border-radius:3px;border:1px solid ${a.ith>70?'var(--red)':a.ith>50?'var(--amber)':'var(--green)'};color:${a.ith>70?'var(--red2)':a.ith>50?'var(--amber2)':'var(--green2)'};background:${a.ith>70?'var(--bg-red)':a.ith>50?'var(--bg-amber)':'var(--bg-green)'}">ITH: ${a.ith}</span></div><div class="br"><div class="bn" style="width:90px">Blastos AML</div><div class="bt"><div class="bf" style="width:${a.blast}%;background:${a.col}"></div></div><div class="bv">${a.blast}%</div></div><div class="br"><div class="bn" style="width:90px">HSC CD34+</div><div class="bt"><div class="bf" style="width:${a.hsc}%;background:${a.ith>70?'#f87171':a.ith>50?'#fbbf24':'#2ed87a'}"></div></div><div class="bv" style="color:${a.ith>70?'var(--red2)':a.ith>50?'var(--amber2)':'var(--green2)'}">${a.hsc}%</div></div><div style="font-size:8px;color:var(--t3);margin-top:3px">Ventana terapéutica: ${a.window}%</div></div>`).join('');
+  const sc=document.getElementById('aml-sc');
+  if(sc)sc.innerHTML=AML_SCENARIOS.map((s,i)=>`<div class="ag-card" onclick="showAMLSc(${i})"><div style="display:flex;align-items:center;gap:9px;margin-bottom:5px"><div style="font-size:18px;font-weight:700;color:${s.col};width:24px">${s.rank}</div><div style="font-size:10px;font-weight:700;color:var(--t1);flex:1">${s.n}</div></div><div style="display:flex;gap:5px;flex-wrap:wrap;font-size:9px"><span style="padding:1px 6px;border-radius:3px;border:1px solid ${s.col};color:${s.col}">Eficacia: ${s.eff}%</span><span style="padding:1px 6px;border-radius:3px;border:1px solid var(--red);color:var(--red2)">Aplasia: ${s.aplasia}%</span><span style="padding:1px 6px;border-radius:3px;border:1px solid var(--green);color:var(--green2)">Viabilidad: ${s.feas}%</span></div></div>`).join('');
+}
+function showAMLSc(i){
+  const s=AML_SCENARIOS[i];
+  alert(`ESCENARIO ${s.rank}: ${s.n}\n\nEficacia: ${s.eff}% | Aplasia: ${s.aplasia}% | Viabilidad: ${s.feas}%\n\n${s.detail}`);
+}
+function updAMLPred(){
+  const blast=+document.getElementById('aml-b').value,hsc=+document.getElementById('aml-h').value,strat=+document.getElementById('aml-s').value,tcmh=+document.getElementById('aml-t').value;
+  document.getElementById('v-ab').textContent=blast+'%';document.getElementById('v-ah').textContent=hsc+'%';
+  const stratLabels=['NINGUNA','ARNm transit.','Logic gate','KO-HSC+CAR'],stratMods=[0,0.35,0.5,0.9];
+  document.getElementById('v-as').textContent=stratLabels[strat];document.getElementById('v-at').textContent=tcmh?'SÍ':'NO';
+  const mod=stratMods[strat],aplasia=Math.round(Math.max(5,hsc*0.9*(1-mod)*(tcmh?0.3:1)));
+  const eff=Math.round(Math.min(90,Math.max(15,blast*0.6*(tcmh?1.1:0.9))));
+  const window2=Math.round(Math.max(5,Math.min(95,eff-aplasia/2)));
+  document.getElementById('aml-ev').textContent=eff+'%';document.getElementById('aml-av').textContent=aplasia+'%';document.getElementById('aml-wv').textContent=window2+'%';
+  const reco=document.getElementById('aml-reco');
+  if(reco)reco.innerHTML=`Blastos: ${blast}% / HSC: ${hsc}%. Eficacia: <b>${eff}%</b>. Aplasia: <b style="color:${aplasia>60?'var(--red2)':aplasia>35?'var(--amber2)':'var(--green2)'}">${aplasia}%</b>. ${aplasia>70?'<br><span style="color:var(--red2)">⚠ APLASIA INEVITABLE sin rescate. TCMH indispensable.</span>':aplasia>40?'<br><span style="color:var(--amber2)">Aplasia moderada-alta. Estrategia anti-sharing crítica.</span>':'<br><span style="color:var(--green2)">Ventana terapéutica explorable.</span>'} Estrategia: ${stratLabels[strat]}.`;
+}
+
+// ════════════════════════════════════════
+// TUMORES SÓLIDOS
+// ════════════════════════════════════════
+function initSolid(){
+  const sg=document.getElementById('solid-ag-g');
+  if(sg)sg.innerHTML=Object.entries(SOLID_AG).map(([id,ag])=>`<div class="ag-card" onclick="showSolidAg('${id}')"><div style="font-size:11px;font-weight:700;color:${ag.col};margin-bottom:3px">${ag.n}</div><div style="font-size:9px;color:var(--t3);margin-bottom:5px">${ag.tumor}</div><div class="br"><div class="bn" style="width:80px">Tumor (%)</div><div class="bt"><div class="bf" style="width:${ag.expr}%;background:${ag.col}"></div></div><div class="bv">${ag.expr}%</div></div><div class="br"><div class="bn" style="width:80px">Normal (%)</div><div class="bt"><div class="bf" style="width:${ag.normal}%;background:${ag.col}55"></div></div><div class="bv">${ag.normal}%</div></div>${ag.normal===0?'<div style="font-size:9px;color:var(--green2)">✓ Exclusivamente tumoral</div>':'<div style="font-size:9px;color:var(--amber2)">⚠ Expresión en tejido normal</div>'}</div>`).join('');
+  const ss=document.getElementById('solid-strat');
+  if(ss)ss.innerHTML=`<b style="color:var(--t1)">1. Armored CAR con IL-15/IL-21:</b> Sostiene el CAR en el TME supresor.<br><b style="color:var(--t1)">2. Combinación con inhibidores checkpoint:</b> anti-PD-1 + CAR-T → sinergia demostrada en preclínico.<br><b style="color:var(--t1)">3. Hialuronidasa armored:</b> Degrada ECM → mayor penetración en tumores desmoplásicos (páncreas).<br><b style="color:var(--t1)">4. Inyección intratumoral:</b> En GBM, administración local evita la barrera hematoencefálica.<br><b style="color:var(--t1)">5. CAR-T alogénico (CAR-NK):</b> Las NK tienen mejor acceso al TME. Menor GvHD.`;
+}
+function showSolidAg(id){
+  const ag=SOLID_AG[id];
+  const det=document.getElementById('solid-det'),dt=document.getElementById('solid-det-t'),dc=document.getElementById('solid-det-c');
+  if(det&&dt&&dc){
+    det.style.display='block';dt.textContent=`DETALLE: ${ag.n}`;
+    dc.innerHTML=`<div class="g2"><div><div style="font-size:10px;color:var(--t2);line-height:1.7;margin-bottom:8px">${ag.detail}</div><div style="font-size:10px;font-weight:700;color:var(--amber2);margin-bottom:3px">Barreras principales</div><div style="font-size:10px;color:var(--t2);line-height:1.6;margin-bottom:8px">${ag.barriers}</div><div style="font-size:9px;color:var(--t3)">Ensayos: ${ag.trials}</div></div><div><div style="background:var(--bg3);border-radius:var(--r);padding:8px;margin-bottom:6px;text-align:center"><div style="font-size:20px;font-weight:700;color:${ag.col}">${ag.expr}%</div><div style="font-size:9px;color:var(--t3)">Expresión tumoral</div></div><div style="background:var(--bg3);border-radius:var(--r);padding:8px;text-align:center"><div style="font-size:20px;font-weight:700;color:${ag.normal===0?'var(--green2)':'var(--amber2)'}">${ag.normal}%</div><div style="font-size:9px;color:var(--t3)">Expresión normal</div></div></div></div>`;
+    det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+// ════════════════════════════════════════
+// AUTOINMUNIDAD
+// ════════════════════════════════════════
+function initAuto(){
+  const ad=document.getElementById('auto-dis');
+  if(ad)ad.innerHTML=Object.entries(AUTO_DIS).map(([id,dis])=>`<div style="background:var(--bg3);border:1px solid ${dis.col}33;border-radius:var(--r2);padding:10px;margin-bottom:7px;cursor:pointer;transition:all .2s" onclick="showAutoDis('${id}')" onmouseover="this.style.borderColor='${dis.col}'" onmouseout="this.style.borderColor='${dis.col}33'"><div style="font-size:11px;font-weight:700;color:${dis.col};margin-bottom:3px">${dis.n}</div><div style="font-size:9px;color:var(--t3);margin-bottom:4px">Blanco CAR-T: ${dis.target}</div><div style="font-size:9px;color:var(--t2);line-height:1.5">${dis.detail.substring(0,120)}...</div></div>`).join('');
+  const adiff=document.getElementById('auto-diff');
+  if(adiff)adiff.innerHTML=`<b style="color:var(--t1)">Objetivo terapéutico:</b> En oncología: RC, supervivencia. En autoinmunidad: remisión SIN inmunosupresores crónicos.<br><b style="color:var(--t1)">Dosis:</b> ~10× menor que en oncología. Deplecionar células B autorreactivas, no expansión masiva.<br><b style="color:var(--t1)">Linfodepleción:</b> Generalmente más suave o sin ella. Microambiente inmune diferente al oncológico.<br><b style="color:var(--t1)">Toxicidad:</b> CRS raramente observado en dosis bajas. Perfil de seguridad más favorable.<br><b style="color:var(--t1)">Mecanismo único:</b> "Reset inmunológico": la repoblación desde HSC con repertorio "limpio" es un concepto revolucionario sin equivalente en oncología.`;
+}
+function showAutoDis(id){
+  const dis=AUTO_DIS[id];
+  const det=document.getElementById('auto-det'),dt=document.getElementById('auto-det-t'),dc=document.getElementById('auto-det-c');
+  if(det&&dt&&dc){
+    det.style.display='block';dt.textContent=`DETALLE: ${dis.n}`;
+    dc.innerHTML=`<div class="g2"><div><div style="font-size:10px;font-weight:700;color:var(--t1);margin-bottom:3px">Evidencia clínica</div><div style="font-size:10px;color:var(--t2);line-height:1.7;margin-bottom:8px">${dis.detail}</div><div style="font-size:10px;font-weight:700;color:var(--blue2);margin-bottom:3px">Mecanismo</div><div style="font-size:10px;color:var(--t2);line-height:1.6">${dis.mech}</div></div><div><div style="font-size:10px;font-weight:700;color:var(--green2);margin-bottom:4px">Diferencia clave</div><div style="font-size:10px;color:var(--t2);line-height:1.6;background:var(--bg-green);border-left:2px solid var(--green);padding:8px 10px;border-radius:0 var(--r) var(--r) 0">Reset inmunológico: la depleción B permite que las HSC regeneren un sistema inmune sin la autorreactividad establecida.</div><div style="font-size:10px;font-weight:700;color:var(--t3);margin:8px 0 3px">Blanco CAR-T</div><div style="font-size:11px;font-weight:700;color:${dis.col}">${dis.target}</div></div></div>`;
+    det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+// ════════════════════════════════════════
+// DOSIS / LINFODEPLECIÓN
+// ════════════════════════════════════════
+function selLD(val,el){
+  ldScheme=val;
+  document.querySelectorAll('[id^="ld-"]').forEach(o=>o.classList.remove('sel'));if(el)el.classList.add('sel');
+  updDose();
+}
+function updDose(){
+  const wt=+document.getElementById('d-wt').value,ht=+document.getElementById('d-ht').value,ag=+document.getElementById('d-ag').value,cr=+document.getElementById('d-cr').value;
+  document.getElementById('v-wt').textContent=wt+' kg';document.getElementById('v-ht').textContent=ht+' cm';document.getElementById('v-ag').textContent=ag+'a';document.getElementById('v-cr').textContent=cr;
+  const bsa=Math.round(Math.sqrt(wt*ht/3600)*100)/100,isPed=wt<=50||ag<=18,dose=isPed?0.6:2,total=Math.round(dose*wt*10)/10;
+  const fluDose=Math.round(25*bsa*10)/10;
+  const dr=document.getElementById('dose-res');
+  if(dr)dr.innerHTML=`<div style="background:var(--bg3);border-radius:var(--r);padding:10px"><div style="font-size:18px;font-weight:700;color:var(--blue2)">${dose}×10⁶ cel/kg</div><div style="font-size:9px;color:var(--t3);margin-bottom:6px">Dosis ${isPed?'pediátrica':'adultos'}</div><div style="font-size:13px;font-weight:700;color:var(--t1)">${total}×10⁶ células total</div><div style="font-size:9px;color:var(--t3);margin-top:2px">BSA: ${bsa} m² · Peso: ${wt} kg</div>${cr<30?'<div style="font-size:9px;color:var(--red2);margin-top:4px">⚠ ClCr <30: fludarabina contraindicada.</div>':''}</div>`;
+  const ldData={flucy:`<b>Fludarabina</b> 25 mg/m²/día × 3 días (D−5, D−4, D−3) → Total: ${fluDose*3} mg<br><b>Ciclofosfamida</b> 900 mg/m²/día × 1 día (D−2) → Total: ${Math.round(900*bsa)} mg<br>Día −1: Descanso<br>Día 0: Infusión CAR-T (${total}×10⁶ células)<br><i>Estándar para tisagenlecleucel, axicabtagene, lisocabtagene.</i>`,cy:`<b>Ciclofosfamida</b> 60 mg/kg/día × 2 días (D−3, D−2) → ${Math.round(60*wt)} mg/día + MESNA 100% dosis<br>Día −1: Descanso · Día 0: Infusión CAR-T<br><i>Cuando fludarabina contraindicada (ClCr <30 mL/min).</i>`,bend:`<b>Bendamustina</b> 90 mg/m²/día × 2 días (D−3, D−2) → ${Math.round(90*bsa*10)/10} mg/día<br>Día −1: Descanso · Día 0: Infusión CAR-T<br><i>Alternativa en LLC/SLL o pacientes con alquilantes previos.</i>`};
+  const ld=document.getElementById('ld-det');if(ld)ld.innerHTML=ldData[ldScheme];
+}
+
+// ════════════════════════════════════════
+// MANUFACTURA
+// ════════════════════════════════════════
+function updMfg(){
+  const lk=+document.getElementById('mf-lk').value,tr=+document.getElementById('mf-tr').value,d=+document.getElementById('mf-d').value,r=+document.getElementById('mf-r').value;
+  document.getElementById('v-lk').textContent=lk+'%';document.getElementById('v-tr').textContent=tr+'%';document.getElementById('v-md').textContent=d+'d';document.getElementById('v-mr').textContent=r+'%:'+(100-r)+'% (CD4:CD8)';
+  const viab=Math.round(Math.min(98,lk*0.6+tr*0.2+15)),transd=Math.round(Math.min(90,tr*(0.8+d/100))),fold=Math.round(50*(d/10)**1.4*(lk/75)),dose=Math.round(2.5*fold/10)*10;
+  const tscm=['41bb','ox40','cd27'].includes(S.costim)?Math.round(20+d*1.5):Math.round(8+d*0.5);
+  const met=document.getElementById('mfg-met');
+  if(met)met.innerHTML=[{n:'Viabilidad producto',v:viab,c:'#2ed87a'},{n:'% Transducidas',v:transd,c:'#38a4ff'},{n:'Fold expansion',v:Math.min(100,Math.round(fold/5)),lbl:fold+'×',c:'#c084fc'},{n:'Dosis (×10⁶/kg)',v:Math.min(100,dose/10),lbl:dose+'M/kg',c:'#fbbf24'}].map(b=>`<div class="br"><div class="bn">${b.n}</div><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><div class="bv">${b.lbl||b.v+'%'}</div></div>`).join('');
+  const phen=document.getElementById('mfg-phen');
+  if(phen)phen.innerHTML=[{n:'% Tscm/Tcm',v:tscm,c:'#2ed87a'},{n:'% CD4',v:r,c:'#38a4ff'},{n:'% CD8',v:100-r,c:'#c084fc'},{n:'% PD-1+ (exhaustion)',v:Math.round(['cd28','dual'].includes(S.costim)?30+d:15+d/2),c:'#f87171'}].map(b=>`<div class="br"><div class="bn">${b.n}</div><div class="bt"><div class="bf" style="width:${b.v}%;background:${b.c}"></div></div><div class="bv">${b.v}%</div></div>`).join('');
+  const proc=document.getElementById('mfg-proc');
+  if(proc)proc.innerHTML=[{t:'Leucaféresis',d:`Colección PBMC. Calidad: ${lk}%. Procesamiento <24h.`,v:'Día 0'},{t:'Activación T',d:`CD3/CD28 beads (3:1) + IL-7/IL-15 (50 U/mL). 48h.`,v:'D0–D2'},{t:'Transducción viral',d:`Vector ${S.vector.toUpperCase()}. MOI 5–10. Eficiencia: ${tr}%.`,v:'D2'},{t:'Expansión ex vivo',d:`${d} días en G-Rex. IL-7/IL-15. Fold: ~${fold}×. Tscm: ${tscm}%.`,v:`D2–D${2+d}`},{t:'Control de calidad',d:`Viabilidad ≥70%. Esterilidad. Potencia (IFN-γ). Transducción.`,v:`D${d+3}`},{t:'Criopreservación',d:`DMSO 10% + HSA. Dosis: ${dose}×10⁶/kg. −196°C.`,v:`D${d+4}`}].map((s,i)=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--b1)"><div style="width:20px;height:20px;border-radius:50%;border:1px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--blue);flex-shrink:0;margin-top:1px">${i+1}</div><div style="flex:1"><div style="font-size:10px;font-weight:700;color:var(--t1);margin-bottom:2px">${s.t}</div><div style="font-size:9px;color:var(--t3);line-height:1.5">${s.d}</div></div><div style="font-size:9px;font-weight:700;color:var(--blue2);white-space:nowrap">${s.v}</div></div>`).join('');
+}
+
+// ════════════════════════════════════════
+// CRS/ICANS
+// ════════════════════════════════════════
+function updCRS(){
+  const sc=compScores();
+  let risk=0;
+  if(S.strat==='biv')risk+=1.5;
+  if(S.costim==='dual')risk+=2.5; else if(S.costim==='cd28')risk+=1.5;
+  if(S.pathology==='ball')risk+=0.5;else if(S.pathology==='llab')risk+=1;
+  if(S.safety==='none')risk+=1;
+  if(S.armor.includes('il12'))risk+=1.5;
+  const grade=Math.min(4,Math.round(risk));
+  const cols=['#2ed87a','#fbbf24','#fb923c','#f87171','#b00020'];
+  const gr=document.getElementById('crs-gr');
+  if(gr)gr.innerHTML=Array.from({length:5},(_,i)=>`<div style="flex:1;padding:7px;border-radius:var(--r);border:${i===grade?'1.5px':'1px'} solid ${i<=grade?cols[i]:'var(--b1)'};background:${i<=grade?cols[i]+'18':'var(--bg3)'};text-align:center"><div style="font-size:18px;font-weight:700;color:${i<=grade?cols[i]:'var(--t3)'}">${i}</div><div style="font-size:8px;color:${i<=grade?cols[i]:'var(--t3)'}">${['SIN CRS','LEVE','MODERADO','SEVERO','CRÍTICO'][i]}</div></div>`).join('');
+  const ci=document.getElementById('crs-i');
+  if(ci)ci.innerHTML=`<b style="color:${cols[grade]}">CRS esperado: Grado ${grade}</b> — ${['Sin CRS esperado','Fiebre ≥38°C','Fiebre + hipotensión/hipoxia sin vasopresores','Hipotensión requiere vasopresores','Falla orgánica/ventilación mecánica'][grade]}`;
+  const cf=document.getElementById('crs-fac');
+  if(cf)cf.innerHTML=[{n:'Estrategia',v:S.strat==='biv'?'Bivalente ↑':S.strat.toUpperCase(),r:S.strat==='biv'},{n:'Coestimulatorio',v:S.costim==='dual'?'Gen3 (riesgo máx)':S.costim==='cd28'?'CD28 (IL-6 ↑)':'4-1BB (menor)',r:['cd28','dual'].includes(S.costim)},{n:'Seguridad',v:S.safety==='none'?'Sin switch ↑':'Switch presente',r:S.safety==='none'},{n:'Armor IL-12',v:S.armor.includes('il12')?'Activo ↑↑':'Inactivo',r:S.armor.includes('il12')}].map(f=>`<div class="br"><div class="bn">${f.n}</div><div style="flex:1;font-size:10px;color:${f.r?'var(--amber2)':'var(--green2)'}">${f.v}</div></div>`).join('');
+  const icansR=Math.min(4,Math.round(risk*0.7));
+  const is=document.getElementById('icans-s');
+  if(is)is.innerHTML=`<div style="font-size:18px;font-weight:700;color:${cols[icansR]};margin-bottom:5px">ICANS Grado ${icansR}</div><div class="it">Escala ICE: ${10-icansR*2}/10 estimados. ${icansR>=2?'Dexametasona IV indicada. EEG si G3.':'Monitoreo neurológico. Escala ICE cada 8h.'}</div>`;
+  const mgmtMap={0:'Observación. Temperatura/SatO₂/PA cada 4h primeras 72h.',1:'Hospitalización. Paracetamol. Hidratación IV. Monitoreo continuo.',2:'Tocilizumab 8 mg/kg IV (máx 800 mg). Repetir a las 8h si no responde.',3:'Tocilizumab + Dexametasona 10 mg IV/6h. UCI. Vasopresores. Activar iCasp9 si disponible.',4:'UCI. Soporte multiorgánico. Dexametasona alta dosis. ACTIVAR SWITCH SUICIDA. Consulta experta urgente.'};
+  const mgmt=document.getElementById('crs-mgmt');if(mgmt)mgmt.innerHTML=`<b>Protocolo para CRS G${grade}:</b> ${mgmtMap[grade]}`;
+}
+
+// ════════════════════════════════════════
+// COSTO EFECTIVIDAD
+// ════════════════════════════════════════
+function updCost(){
+  const age=+document.getElementById('c-ag').value,le=+document.getElementById('c-le').value,mfg=+document.getElementById('c-mf').value,rc=+document.getElementById('c-rc').value/100,ut=+document.getElementById('c-ut').value/100;
+  document.getElementById('v-cag').textContent=age+'a';document.getElementById('v-cle').textContent=le+'a';document.getElementById('v-cmf').textContent='$'+mfg+'k';document.getElementById('v-crc').textContent=Math.round(rc*100)+'%';document.getElementById('v-cut').textContent=ut.toFixed(2);
+  const totalCost=(mfg+80+le*5)*1000,qalys=Math.round(rc*le*ut*10)/10,altCost=120000,altQaly=rc*le*0.5;
+  const icer=qalys>altQaly?Math.round((totalCost-altCost)/(qalys-altQaly)/1000)*1000:999999;
+  const icerLabel=icer>500000?'NO':icer>150000?'BORDERLINE':icer>50000?'SÍ (oncología)':'SÍ';
+  document.getElementById('c-qaly').textContent=qalys.toFixed(1);
+  document.getElementById('c-icer').textContent=icer===999999?'N/A':'$'+Math.round(icer/1000)+'k';
+  document.getElementById('c-ce').textContent=icerLabel;
+  document.getElementById('c-ce').style.color=icerLabel==='NO'?'var(--red2)':icerLabel.includes('SÍ')?'var(--green2)':'var(--amber2)';
+  const ci=document.getElementById('cost-i');
+  if(ci)ci.innerHTML=`Costo total episodio CAR-T: <b>$${Math.round(totalCost/1000)}k</b>. QALYs ganados: <b>${qalys.toFixed(1)}</b>. ICER: <b>${icer===999999?'N/A':'$'+Math.round(icer/1000)+'k'}/QALY</b>. ${icer<50000?'Muy costo-efectivo (umbral OMS).':icer<150000?'Costo-efectivo en oncología (USA $150k/QALY).':'Requiere análisis individualizado.'} Ref: Zheng J Blood 2022 (tisagenlecleucel B-ALL: ~$45k/QALY).`;
+}
+
+// ════════════════════════════════════════
+// NCT
+// ════════════════════════════════════════
+function filterNCT(){
+  const ag=document.getElementById('nct-ag').value,pa=document.getElementById('nct-pa').value,st=document.getElementById('nct-st').value;
+  const filtered=NCT_DB.filter(n=>(ag==='all'||n.ag===ag)&&(pa==='all'||n.pa===pa)&&(st==='all'||n.status===st));
+  const stCol={recruiting:'var(--green2)',active:'var(--blue2)',completed:'var(--t3)'};
+  document.getElementById('nct-body').innerHTML=filtered.map(n=>`<tr><td><a href="https://clinicaltrials.gov/ct2/show/${n.id}" target="_blank" style="color:var(--blue2);text-decoration:none;font-size:9px">${n.id}</a></td><td>${n.title}</td><td style="color:var(--blue2)">${n.ag.toUpperCase()}</td><td>${n.pa.toUpperCase()}</td><td>${n.phase}</td><td style="color:${stCol[n.status]||'var(--t2)'}">${n.status}</td><td style="color:var(--t3)">${n.center}</td></tr>`).join('');
+}
+
+// ════════════════════════════════════════
+// QUIZ
+// ════════════════════════════════════════
+function renderQuiz(){
+  const q=QUIZ_DB[quizSt.cur];
+  if(!q){
+    document.getElementById('quiz-c').innerHTML=`<div style="text-align:center;padding:20px"><div style="font-size:24px;font-weight:700;color:var(--blue2);margin-bottom:8px">¡Quiz completado!</div><div style="font-size:14px;color:var(--t2)">Score: ${quizSt.score}/${QUIZ_DB.length}</div><div style="font-size:11px;color:var(--t3);margin-top:8px">${quizSt.score>=8?'Excelente dominio del tema':quizSt.score>=6?'Buen manejo. Repasar conceptos.':'Seguir estudiando. Consultar el glosario.'}</div><br><button class="btn btn-p" onclick="restartQuiz()">REINICIAR QUIZ</button></div>`;
+    return;
+  }
+  document.getElementById('q-num').textContent=quizSt.cur+1;
+  document.getElementById('q-total').textContent=QUIZ_DB.length;
+  document.getElementById('q-score').textContent=quizSt.score;
+  document.getElementById('quiz-c').innerHTML=`<div style="background:var(--bg2);border:1px solid var(--b1);border-radius:var(--r2);padding:14px"><div style="font-size:12px;font-weight:700;color:var(--t1);margin-bottom:10px;line-height:1.5">${q.q}</div>${q.opts.map((o,i)=>`<div class="quiz-opt" id="qopt-${i}" onclick="answerQuiz(${i})">${o}</div>`).join('')}<div id="quiz-exp" style="font-size:10px;color:var(--t2);margin-top:8px;display:none;background:var(--bg3);border-left:2px solid var(--green);padding:8px 10px;border-radius:0 var(--r) var(--r) 0;line-height:1.6">${q.exp}</div></div>`;
+}
+function answerQuiz(i){
+  if(quizSt.answered)return;
+  quizSt.answered=true;
+  const q=QUIZ_DB[quizSt.cur];
+  const correct=i===q.correct;
+  if(correct)quizSt.score++;
+  document.querySelectorAll('.quiz-opt').forEach((o,idx)=>{
+    if(idx===q.correct)o.classList.add('qc');
+    else if(idx===i&&!correct)o.classList.add('qw');
+    o.style.pointerEvents='none';
+  });
+  const exp=document.getElementById('quiz-exp');if(exp)exp.style.display='block';
+  setTimeout(()=>{quizSt.cur++;quizSt.answered=false;renderQuiz();},2800);
+}
+function restartQuiz(){quizSt={cur:0,score:0,answered:false};renderQuiz();}
+
+// ════════════════════════════════════════
+// MAPA CONCEPTUAL
+// ════════════════════════════════════════
+function initCmap(){
+  const cv=document.getElementById('cmap-cv');if(!cv)return;
+  const W=cv.offsetWidth||700,H=390;cv.width=W;cv.height=H;
+  const nodes=[
+    {x:W/2,y:50,r:32,c:'#38a4ff',t:'CAR-T',sub:'Estructura',info:'CAR: Chimeric Antigen Receptor. Proteína de fusión que combina un dominio de reconocimiento antigénico (scFv/VHH) con dominios de señalización intracelular (CD3ζ + coestimulatorio). Permite a las células T reconocer antígenos sin necesidad de MHC-I.'},
+    {x:W/2-180,y:150,r:26,c:'#2ed87a',t:'Dominio',sub:'Unión',info:'scFv: VH–(G4S)₃–VL (~27kDa). Standard clínico. VHH bivalente (cilta-cel): 2× nanobody llama tándem, Kd ~0.1nM, 2 epítopos BCMA. La diferencia de afinidad 100× explica la DOR 4× superior de cilta-cel vs ide-cel.'},
+    {x:W/2+180,y:150,r:26,c:'#c084fc',t:'Seña-',sub:'lización',info:'CD3ζ: 3 ITAMs. Fosforilación por Lck → ZAP-70 → PLCγ1 → Ca²⁺/NFAT + NF-κB + Ras/MAPK. La intensidad de señal determina el destino celular (Teff vs memoria vs exhaustion).'},
+    {x:W/2-280,y:260,r:24,c:'#fbbf24',t:'Coestim.',sub:'4-1BB',info:'4-1BB (CD137) → TRAF1/2 → NF-κB + MAPK → OXPHOS → Tcm/Tscm. Mayor persistencia. Base tisagenlecleucel/cilta-cel. CD28 → PI3K → AKT → mTOR → glucólisis → Teff (expansión rápida, mayor exhaustion).'},
+    {x:W/2-100,y:260,r:24,c:'#f87171',t:'CRS',sub:'G1-G4',info:'Cytokine Release Syndrome. ASTCT 2019: G1 fiebre, G2 +hipotensión sin vasopresores, G3 vasopresores, G4 falla orgánica. Tratamiento: tocilizumab 8mg/kg IV ± dexametasona. Cilta-cel: CRS G3 4% (menor que ide-cel 6%).'},
+    {x:W/2+100,y:260,r:24,c:'#22d3ee',t:'Escape',sub:'Antigénico',info:'CD19: escape en 30–50% recaídas (splicing exón 2, mutación, lineage switch). BCMA: downregulation en ~30% post-CAR-BCMA. Bivalente: P(escape)=P(CD19)×P(CD22) → ventaja matemática fundamental.'},
+    {x:W/2+280,y:260,r:24,c:'#f472b6',t:'Exhaust.',sub:'TOX/TCF1',info:'TOX+ marca células exhaustas. TCF1+ = progenitor exhausto (Tpex) con capacidad proliferativa residual → responde a anti-PD-1. TCF1- = Tex terminal irreversible. 4-1BB preserva mayor proporción TCF1+/Tpex que CD28.'},
+    {x:W/2-180,y:360,r:22,c:'#fb923c',t:'Manufactura',sub:'ex vivo',info:'Leucaféresis → activación (CD3/CD28 beads + IL-7/IL-15) → transducción lentiviral (MOI 5-10) → expansión G-Rex → QC → criopreservación (DMSO 10%, −196°C). Tiempo total: 10–21 días. Punto crítico: preservar fenotipo Tscm.'},
+    {x:W/2+180,y:360,r:22,c:'#2ed87a',t:'iCasp9',sub:'Switch',info:'Casp9 F36V. AP1903 (rimiducid, 0.4mg/kg IV) dimeriza iCasp9 → oligomerización → activación Casp3/7 → apoptosis >90% de CAR-T en <24h. Di Stasi NEJM 2011: validación clínica. Sistema de seguridad más estudiado.'}
+  ];
+  cmapNodes=nodes;
+  drawCmap(cv,W,H,nodes,-1);
+  cv.onclick=e=>{
+    const rect=cv.getBoundingClientRect(),mx=(e.clientX-rect.left)*(W/rect.width),my=(e.clientY-rect.top)*(H/rect.height);
+    let found=-1;
+    nodes.forEach((n,i)=>{if(Math.hypot(mx-n.x,my-n.y)<n.r+5)found=i;});
+    if(found>=0){
+      drawCmap(cv,W,H,nodes,found);
+      const info=document.getElementById('cmap-info');
+      if(info)info.innerHTML=`<b style="color:${nodes[found].c}">${nodes[found].t} ${nodes[found].sub}:</b> ${nodes[found].info}`;
+    }
+  };
+}
+function drawCmap(cv,W,H,nodes,sel){
+  const ctx=cv.getContext('2d');ctx.fillStyle='#0a1828';ctx.fillRect(0,0,W,H);
+  const edges=[[0,1],[0,2],[1,3],[2,4],[2,5],[2,6],[1,7],[2,8]];
+  edges.forEach(([a,b])=>{ctx.beginPath();ctx.strokeStyle='#1e3d65';ctx.lineWidth=1;ctx.moveTo(nodes[a].x,nodes[a].y);ctx.lineTo(nodes[b].x,nodes[b].y);ctx.stroke();});
+  nodes.forEach((n,i)=>{
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle=i===sel?n.c+'44':n.c+'22';ctx.fill();
+    ctx.strokeStyle=i===sel?n.c:n.c+'88';ctx.lineWidth=i===sel?2.5:1.5;ctx.stroke();
+    ctx.fillStyle=i===sel?n.c:'#cce0f8';ctx.font=`bold 10px monospace`;ctx.textAlign='center';ctx.fillText(n.t,n.x,n.y-2);
+    ctx.fillStyle=n.c+'99';ctx.font='8px monospace';ctx.fillText(n.sub,n.x,n.y+12);
+  });
+}
+
+// ════════════════════════════════════════
+// GLOSARIO
+// ════════════════════════════════════════
+function filterGlos(){
+  const q=(document.getElementById('gl-search').value||'').toLowerCase();
+  const filtered=GLOS.filter(g=>g.t.toLowerCase().includes(q)||g.d.toLowerCase().includes(q)||g.f.toLowerCase().includes(q));
+  document.getElementById('glos-g').innerHTML=filtered.map((g,i)=>`<div class="gi" id="gi-${i}" onclick="toggleGlos(${i})"><div class="gi-t">${g.t}</div><div class="gi-d">${g.d}</div><div class="gi-e" id="ge-${i}">${g.f}</div></div>`).join('');
+}
+function toggleGlos(i){
+  const e=document.getElementById('ge-'+i);
+  if(e)e.style.display=e.style.display==='block'?'none':'block';
+}
+
+// ════════════════════════════════════════
+// CLAUDE AI
+// ════════════════════════════════════════
+function updAISugg(){
+  const sn={cd19:'anti-CD19',cd22:'anti-CD22',biv:'Bivalente CD19/CD22',bcma:'anti-BCMA',gprc5d:'anti-GPRC5D',cll1:'CLL-1 (LMA)',her2:'HER2',gd2:'GD2'};
+  const suggs=[`¿Por qué el VHH bivalente de cilta-cel supera al scFv de ide-cel?`,`¿Qué es el BCMA shedding y cómo impacta en la eficacia?`,`Explicame el "reset inmunológico" en autoinmunidad`,`¿Por qué no hay CAR-T aprobado para leucemia mieloide aguda?`,`¿Cuál es la diferencia entre 4-1BB y CD28 como coestimulatorios?`,`¿Qué es un Armored CAR Gen4/TRUCK?`];
+  const sg=document.getElementById('ai-sugg');
+  if(sg)sg.innerHTML=suggs.map(s=>`<button class="btn" style="font-size:9px" onclick="document.getElementById('ai-in').value='${s}';sendAI()">${s.substring(0,45)}...</button>`).join('');
+}
+async function sendAI(){
+  const input=document.getElementById('ai-in');const msgs=document.getElementById('ai-msgs');
+  if(!input||!msgs)return;
+  const q=input.value.trim();if(!q)return;
+  const sc=compScores();
+  const sn={cd19:'anti-CD19',cd22:'anti-CD22',biv:'Bivalente CD19/CD22',bcma:'anti-BCMA',gprc5d:'anti-GPRC5D',cll1:'CLL-1 (LMA)',her2:'HER2',gd2:'GD2'};
+  const context=`Diseño CAR-T activo: ${sn[S.strat]||S.strat}, ${S.bindType.toUpperCase()}, ${S.costim.toUpperCase()}, Patología: ${S.pathology.toUpperCase()}, Scores: Eficacia ${sc.e}%, Persistencia ${sc.p}%, Exhaustion ${sc.x}%, Toxicidad ${sc.t}%. KOs activos: ${Object.entries(S.ko).filter(([,v])=>v).map(([k])=>k).join('+')||'ninguno'}.`;
+  msgs.innerHTML+=`<div class="ai-msg user">${q}</div><div class="ai-msg loading" id="ai-loading">Analizando diseño CAR-T...</div>`;
+  msgs.scrollTop=msgs.scrollHeight;input.value='';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`Sos un experto en biología molecular de CAR-T y oncohematología clínica. El usuario está usando un simulador CAR-T y tiene el siguiente diseño activo: ${context}. Respondé en español, de forma concisa y técnicamente precisa. Máximo 150 palabras. Usá términos moleculares específicos.`,messages:[{role:'user',content:q}]})});
+    const data=await res.json();
+    const txt=data.content?.[0]?.text||'Error en la respuesta de Claude.';
+    document.getElementById('ai-loading').remove();
+    msgs.innerHTML+=`<div class="ai-msg ass">${txt}</div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  }catch(e){
+    const loading=document.getElementById('ai-loading');if(loading)loading.remove();
+    msgs.innerHTML+=`<div class="ai-msg ass">Error de conexión. Verificá que estés conectado a internet.</div>`;
+  }
+}
+function clearAI(){const m=document.getElementById('ai-msgs');if(m)m.innerHTML='<div class="ai-msg ass">Listo para analizar tu diseño CAR-T. ¿En qué te ayudo?</div>';}
+
+// ════════════════════════════════════════
+// EXPORTAR
+// ════════════════════════════════════════
+function genReport(){
+  const sc=compScores();
+  const sn={cd19:'anti-CD19',cd22:'anti-CD22',biv:'Bivalente CD19/CD22',bcma:'anti-BCMA',gprc5d:'anti-GPRC5D',cll1:'CLL-1 (LMA)',her2:'HER2',gd2:'GD2'};
+  const bt={scfv:'scFv (VH–VL)',vhh2:'VHH bivalente ×2 (llama)',vhh1:'VHH monoválente',fab:'Fab',darpin:'DARPin'};
+  const co={'41bb':'4-1BB','cd28':'CD28','ox40':'OX40','icos':'ICOS','dual':'Gen3 dual (4-1BB+CD28)','cd27':'CD27'};
+  const isArmored=S.armor.filter(a=>a!=='none').length>0;
+  const gen=S.costim==='dual'?3:isArmored?4:2;
+  const txt=`
+════════════════════════════════════════════════
+  CAR-T DESIGNER v8.0 — INFORME TÉCNICO COMPLETO
+════════════════════════════════════════════════
+Generado: ${new Date().toLocaleString('es-AR')}
+
+── DISEÑO CAR-T ──────────────────────────────
+  Generación       : GEN ${gen} ${isArmored?'(Armored/TRUCK)':gen===3?'(dual coestimulatorio)':'(estándar clínico)'}
+  Estrategia       : ${sn[S.strat]||S.strat}
+  Dominio unión    : ${bt[S.bindType]||S.bindType}
+  Célula efectora  : ${S.cellType==='t'?'Linfocito T autólogo':S.cellType==='nk'?'Célula NK alogénica':'iPSC-NK off-shelf'}
+  Bisagra (hinge)  : ${S.hinge.toUpperCase()} (${S.hinge==='cd8'?'45aa, rígida':S.hinge==='igg1'?'229aa, flexible, Fc activo':S.hinge==='cd28'?'12aa, flexible':'sin bisagra'})
+  Transmembrana    : ${S.tm.toUpperCase()}
+  Coestimulatorio  : ${co[S.costim]||S.costim}
+  Señalización     : CD3ζ (3 ITAMs)
+  Sistema seguridad: ${S.safety==='none'?'SIN SWITCH SUICIDA':S.safety==='ikd'?'iCasp9 (AP1903/rimiducid)':S.safety==='cd20t'?'CD20 truncado (rituximab)':'EGFRt (cetuximab)'}
+  Vector           : ${S.vector.toUpperCase()}
+  Patología target : ${S.pathology.toUpperCase()}
+
+── KNOCKOUTS CRISPR ──────────────────────────
+${Object.entries(S.ko).filter(([,v])=>v).length?Object.entries(S.ko).filter(([,v])=>v).map(([k])=>`  - ${k.toUpperCase()} KO`).join('\n'):'  Ningún KO activo'}
+
+── ARMORED PAYLOADS ──────────────────────────
+${S.armor.filter(a=>a!=='none').length?S.armor.filter(a=>a!=='none').map(a=>`  - ${a.toUpperCase()} (expresado via promotor NFAT)`).join('\n'):'  Sin payload adicional (Gen2/Gen3 estándar)'}
+
+── SCORES DE EFICACIA ────────────────────────
+  Eficacia (ORR estimado) : ${sc.e}%
+  Persistencia            : ${sc.p}%
+  Exhaustion              : ${sc.x}%
+  Toxicidad (CRS/ICANS)   : ${sc.t}%
+
+── INTERPRETACIÓN CLÍNICA ────────────────────
+${S.strat==='biv'?'  Bivalente CD19/CD22: P(escape dual)=P(CD19)×P(CD22). Ventaja matemática fundamental en recaídas post-CAR-T.':''}
+${S.bindType==='vhh2'?'  VHH bivalente: Kd ~0.1nM (100× mayor que scFv). 2 epítopos BCMA distintos. Resistente al shedding de sBCMA >400 ng/mL. Base de cilta-cel (DOR 34.9m vs 8.8m de ide-cel).':''}
+${['41bb','ox40','cd27'].includes(S.costim)?'  4-1BB: TRAF1/2 → NF-κB → OXPHOS → Tcm/Tscm. Mayor persistencia y menor exhaustion.':'  CD28: PI3K → AKT → mTOR → glucólisis → Teff. Expansión rápida, mayor riesgo de exhaustion crónico.'}
+${S.safety==='none'?'  ADVERTENCIA: Sin switch suicida. Sin opción de eliminación ante toxicidad severa.':'  Sistema de seguridad presente: opción de eliminación rápida ante toxicidad G3-4.'}
+${isArmored?'  Armored CAR (Gen4/TRUCK): payload activado via promotor NFAT. Modifica el TME desde adentro.':''}
+
+── REFERENCIAS CLAVE ─────────────────────────
+  Maude SL et al. NEJM 2018 (tisagenlecleucel B-ALL)
+  Neelapu SS et al. NEJM 2017 (axicabtagene DLBCL)
+  Schultz LM et al. Nat Med 2019 (bivalente CD19/CD22)
+  Munshi NC et al. NEJM 2021 (ide-cel MM/BCMA)
+  San-Miguel J et al. Lancet 2023 (cilta-cel MM)
+  Müller F et al. Cell 2021 (CAR-T en LES)
+  Wang J et al. Blood 2018 (CLL-1 CAR-T en LMA)
+
+════════════════════════════════════════════════
+  CAR-T Designer v8.0 — Simulador Clínico-Molecular
+════════════════════════════════════════════════
+  `.trim();
+  const ep=document.getElementById('exp-pre');if(ep)ep.textContent=txt;
+}
+function copyRep(){
+  const ep=document.getElementById('exp-pre');
+  if(ep){navigator.clipboard.writeText(ep.textContent).then(()=>{const ok=document.getElementById('cp-ok');if(ok){ok.style.display='block';setTimeout(()=>ok.style.display='none',2500);}});}
+}
+function exportJSON(){
+  const sc=compScores();
+  const data={version:'v8.0',timestamp:new Date().toISOString(),design:{strat:S.strat,bindType:S.bindType,cellType:S.cellType,hinge:S.hinge,tm:S.tm,costim:S.costim,signal:S.signal,safety:S.safety,vector:S.vector,pathology:S.pathology,ko:S.ko,armor:S.armor},scores:sc,saved:S.saved};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cart_design_v8.json';a.click();
+}
+function saveDesign(){
+  const sc=compScores();
+  const sn={cd19:'anti-CD19',cd22:'anti-CD22',biv:'Bivalente CD19/CD22',bcma:'anti-BCMA',gprc5d:'anti-GPRC5D',cll1:'CLL-1 (LMA)',her2:'HER2',gd2:'GD2'};
+  const d={id:Date.now(),name:`${sn[S.strat]} · ${S.bindType.toUpperCase()} · ${S.costim.toUpperCase()}`,strat:S.strat,bindType:S.bindType,costim:S.costim,scores:sc,pathology:S.pathology};
+  S.saved.push(d);
+  renderCompare();
+  alert(`Diseño guardado: ${d.name}\nEficacia: ${sc.e}% | Persistencia: ${sc.p}%`);
+}
+function renderCompare(){
+  const sl=document.getElementById('saved-list');
+  if(!sl)return;
+  if(!S.saved.length){sl.innerHTML='<div style="font-size:10px;color:var(--t3)">No hay diseños guardados todavía.</div>';return;}
+  sl.innerHTML=`<div class="al al-g" style="margin-bottom:8px">${S.saved.length} diseño(s) guardado(s)</div>`;
+  const cw=document.getElementById('comp-wrap');
+  if(cw)cw.innerHTML=`<table class="ctab"><thead><tr><th>NOMBRE</th><th>ANTÍGENO</th><th>BINDING</th><th>COSTIM.</th><th>PATOLOGÍA</th><th>EFICACIA</th><th>PERSIST.</th><th>EXHAUST.</th><th>TOXICIDAD</th></tr></thead><tbody>${S.saved.map(d=>`<tr><td>${d.name}</td><td style="color:var(--blue2)">${d.strat.toUpperCase()}</td><td>${d.bindType.toUpperCase()}</td><td>${d.costim.toUpperCase()}</td><td>${d.pathology.toUpperCase()}</td><td style="color:var(--blue2);font-weight:700">${d.scores.e}%</td><td style="color:var(--purple2);font-weight:700">${d.scores.p}%</td><td style="color:var(--amber2);font-weight:700">${d.scores.x}%</td><td style="color:var(--red2);font-weight:700">${d.scores.t}%</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ════════════════════════════════════════
+// NAVEGACIÓN
+// ════════════════════════════════════════
+function sw(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const btn=document.querySelector(`[onclick="sw('${id}')"]`);if(btn)btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const pn=document.getElementById('p-'+id);if(pn)pn.classList.add('active');
+  if(id==='pkpd')setTimeout(updPKPD,50);
+  if(id==='exh')setTimeout(updExhaustion,50);
+  if(id==='tme')setTimeout(updTME,50);
+  if(id==='armored')setTimeout(renderArmoredPanel,50);
+  if(id==='escape')setTimeout(updEscape,50);
+  if(id==='mm'){setTimeout(()=>{initMM();updMMShed();updMMPred();},50);}
+  if(id==='aml')setTimeout(initAML,50);
+  if(id==='solid')setTimeout(initSolid,50);
+  if(id==='auto')setTimeout(initAuto,50);
+  if(id==='dose')setTimeout(updDose,50);
+  if(id==='mfg')setTimeout(updMfg,50);
+  if(id==='crs')setTimeout(updCRS,50);
+  if(id==='cost')setTimeout(updCost,50);
+  if(id==='nct')filterNCT();
+  if(id==='quiz')renderQuiz();
+  if(id==='cmap')setTimeout(initCmap,80);
+  if(id==='glos')filterGlos();
+  if(id==='compare')renderCompare();
+  if(id==='export')genReport();
+}
+
+// ════════════════════════════════════════
+// INICIALIZACIÓN
+// ════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{
+  setPath('ball',document.querySelector('.pp.active'));
+  renderKO();
+  renderArmorMini();
+  updAll();
+  filterNCT();
+  setTimeout(updPKPD,200);
+});
+</script>
+</body>
+</html>
